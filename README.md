@@ -1,27 +1,25 @@
 <div align="center">
 
-<img src="./docs/assets/banner.png" alt="Sapphire Project — Roomba j7 Reverse Engineering & Robotics Architecture" width="100%" />
+<img src="./docs/assets/banner.png" alt="Inside Roomba j7 — Open Educational Project: Explore How It Works & Build Smart Cloud Automations" width="100%" />
 
 <br />
 
-# Sapphire Project — Roomba j7 (`sapphire`)
+# Inside Roomba j7 (`sapphire`)
 
-**Engenharia Reversa, Arquitetura Robótica, Preservação de Firmware e Auditoria Algorítmica do iRobot Roomba j7 (`j715020`)**
+**Um projeto aberto e educativo para estudar como o Roomba j7 funciona por dentro — e capacitar qualquer pessoa a criar automações mais inteligentes via Nuvem e Casa Inteligente.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](./LICENSE)
-[![Firmware](https://img.shields.io/badge/Firmware-24.29.3%20(sextant--7.37.0)-0ea5e9?style=for-the-badge)](./firmware/manifests/otps_manifest.json)
-[![SoC](https://img.shields.io/badge/SoC-Qualcomm%20QCS404%20ARM64-10b981?style=for-the-badge)](./ARCHITECTURE.md)
-[![Middleware](https://img.shields.io/badge/Middleware-ROS%202%20%2B%20FastDDS-6366f1?style=for-the-badge)](./research/navigation/README.md)
-[![Tests](https://img.shields.io/badge/Integrity%20Tests-pytest%20passing-22c55e?style=for-the-badge)](./tests/test_firmware_integrity.py)
+[![License: MIT](https://img.shields.io/badge/License-MIT-78BE20?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
+[![Purpose: Educational](https://img.shields.io/badge/Purpose-Open%20Educational%20Study-5CA904?style=for-the-badge)](./ARCHITECTURE.md)
+[![Automation](https://img.shields.io/badge/Cloud%20%26%20Local-Smart%20Automation-2E7D32?style=for-the-badge)](./RESEARCH.md)
+[![Firmware Baseline](https://img.shields.io/badge/Study%20Baseline-24.29.3-1B2420?style=for-the-badge)](./firmware/manifests/otps_manifest.json)
+[![Tests](https://img.shields.io/badge/Tests-pytest%20passing-78BE20?style=for-the-badge)](./tests/test_firmware_integrity.py)
 
 <p>
-  <a href="#-em-números">Em Números</a> •
-  <a href="#-arquitetura-do-roomba-j7">Arquitetura</a> •
-  <a href="#-anatomia-do-firmware-otps">Firmware Otps</a> •
-  <a href="#-visão-computacional-e-ia-on-device">Visão &amp; IA</a> •
-  <a href="#-achados-preliminares">Achados</a> •
-  <a href="#-ecossistema-e-24296">Ecossistema</a> •
-  <a href="#-como-reproduzir">Reproduzir</a> •
+  <a href="#-sobre-o-projeto">Sobre</a> •
+  <a href="#-como-o-roomba-j7-funciona">Como Funciona</a> •
+  <a href="#-como-melhorar-e-automatizar-o-seu-robô">Automação &amp; Nuvem</a> •
+  <a href="#-o-que-descobrimos-por-dentro">Descobertas</a> •
+  <a href="#-como-estudar-e-contribuir">Estudar &amp; Contribuir</a> •
   <a href="#-roadmap">Roadmap</a>
 </p>
 
@@ -29,282 +27,202 @@
 
 ---
 
-> [!IMPORTANT]
-> **Política de Pesquisa Aberta, Legal e Não Destrutiva**
-> - **Zero material proprietário publicado:** Nenhum arquivo `.signed`, imagem SquashFS, binário ELF extraído, peso de modelo ML (`.tflite` / `.dlc`), base Ghidra ou pseudocódigo descompilado da iRobot está neste repositório (bloqueado via [`.gitignore`](./.gitignore)). Apenas ferramentas autorais, manifestos de hashes/metadados e documentação técnica *clean-room* são versionados.
-> - **Sem jailbreak e sem risco ao hardware físico:** Este projeto **não** inclui exploits, não contorna Secure Boot ou assinaturas RSA-4096, não instala firmware modificado em robôs físicos e **nunca** desativa mecanismos de segurança física (sensores de queda, para-choque, wheel-drop ou MCU de segurança).
+## 🌱 Sobre o Projeto
+
+Este repositório é um **estudo aberto, colaborativo e exclusivamente educativo** sobre o **iRobot Roomba j7 (`j715020` / plataforma `sapphire`)**.
+
+Nosso objetivo é tornar acessível para estudantes, entusiastas de robótica e criadores de casa inteligente:
+1. **Entender como um robô aspirador moderno "enxerga" e navega** — como câmera, sensores, mapas de cômodos e inteligência artificial trabalham juntos no dia a dia;
+2. **Aprender arquitetura de robótica real** através de documentação clara, diagramas visuais e ferramentas reproduzíveis de análise;
+3. **Criar e compartilhar melhorias e automações** através da **Nuvem, Home Assistant e integrações locais/MQTT**, permitindo que qualquer pessoa adapte e evolua a experiência do seu robô sem precisar alterar o hardware original.
+
+> [!NOTE]
+> **Compromisso Educativo, Legal e Seguro**
+> - **Aberto para estudo e contribuição:** Toda a documentação e as ferramentas autorais deste repositório estão sob licença **MIT** — qualquer pessoa pode estudar, clonar, adaptar e sugerir melhorias.
+> - **Zero arquivos proprietários publicados:** Nenhum firmware original (`.signed`), binário extraído, modelo de IA proprietário ou código descompilado da iRobot é distribuído aqui (bloqueado em [`.gitignore`](./.gitignore)).
+> - **100% não destrutivo:** Este projeto não realiza jailbreak, não altera o firmware do robô físico e respeita integralmente todos os mecanismos de segurança de fábrica.
 
 ---
 
-## 📊 Em Números
-
-| Métrica Extraída de `sapphire-24.29.03.signed` | Valor Verificado | Evidência |
-|---|---:|---|
-| **Tamanho / SHA-256 do OTA** | `241,95 MiB` (`017dbfa45785...`) | [`otps_manifest.json`](./firmware/manifests/otps_manifest.json) |
-| **Assinaturas RSA-4096 / SHA-256 Verificadas** | `1 externa + 13 internas (100% OK)` | [`extract_otps.py`](./tools/extraction/extract_otps.py) |
-| **Opções `IKCONFIG` Recuperadas do Kernel** | `4.949` (`Linux 4.14.162 ARM64`) | REA `inspect_kernel_build_config` |
-| **Entradas no RootFS SquashFS 4.0** | `15.984` arquivos/diretórios/links | [`rootfs_inventory.json`](./firmware/manifests/rootfs_inventory.json) |
-| **Símbolos C++ Demangulados (`cleantrack` + `mobility`)** | **`79.538`** (`71.321` + `8.217`) | GNU `nm -D -C` |
-| **Interfaces ROS 2 `brewst` (`.msg`/`.srv`/`.action`)** | **`258`** definições em texto puro | [`ARCHITECTURE.md`](./ARCHITECTURE.md) |
-| **Classes de Obstáculos & Objetos On-Device** | **`19` ODOA + `85` VSU + `8` cômodos** | [`research/computer-vision/`](./research/computer-vision/README.md) |
-| **Políticas de Aprendizado por Reforço (MuJoCo)** | **`2` famílias** (*high-center* & *threshold*) | TFLite `ENGINE_RL` |
-
----
-
-## 🧬 Dispositivo & Identidade de Build
-
-| Campo | Valor Confirmado no Firmware |
-|---|---|
-| **Modelo / SKU** | iRobot Roomba j7 (`j715020`) |
-| **Plataforma / Board** | `sapphire` / `sextant` (`qcs40x-irobot-distro-fullstack-noselinux-development`) |
-| **SoC Principal** | **Qualcomm QCS404 / QCS40x** (`qcom,qcs404-iot`, Quad Cortex-A53 64-bit + Hexagon DSP) |
-| **Wi-Fi / Bluetooth** | Qualcomm **WCN3980** (módulo iRobot `AXG-Y1` / FCC `UFE-AXGY1`) |
-| **Câmera & ISP** | Câmera frontal UVC `640×480` + ISP Generalplus (`1b3f:8003`, GPIO 94/96) |
-| **IMU & Odometria** | Giroscópio/Acelerômetro **Bosch BMI088**, encoders de roda e sensor óptico de piso (`MouseRaw`) |
-| **MCUs Auxiliares** | 3 MCUs dedicados (**Mobility** `EP1`/`PP_EP2`/`GD32F4`, **Safety**, **Power**) + MCU da **Clean Base** |
-| **Versão do Produto** | `24.29.3+2024-10-12-90de807ae9a+Firmware-Production+247` |
-| **Versão do SO** | `linux+sextant-7.37.0_release+Firmware-Production+247` (`OS_BUILD_TIMESTAMP=20241212185934`) |
-| **Kernel Linux** | `Linux 4.14.162` (`aarch64`, OpenEmbedded/Yocto, Clang `8.0.12`, `SECCOMP_FILTER=y`, `STACKPROTECTOR_STRONG=y`, SELinux desativado) |
-
----
-
-## 🏗️ Arquitetura do Roomba j7
+## 🧩 Como o Roomba j7 Funciona
 
 <div align="center">
-  <img src="./docs/assets/architecture-visual.png" alt="Roomba j7 — Pilha Arquitetural Hardware até IA" width="92%" />
+  <img src="./docs/assets/architecture-visual.png" alt="How Roomba j7 Works — Sensors & Motors, Smart Core, Vision & Mapping, Cloud & Automation" width="90%" />
 </div>
 
 <br />
 
-Diferente de afirmações genéricas de que Roombas de produção não rodam ROS 2, a análise direta de `/opt/irobot/cleantrack/` comprovou que o Roomba j7 executa uma pilha completa **ROS 2 + eProsima FastDDS `2.6.4` + `libirobot_events_executor.so`** em AArch64, integrada a um broker **Mosquitto** local (MQTT 3.1.1 sobre TLS na porta `8883`) e a três microcontroladores auxiliares de tempo real.
+Em linguagem simples, o Roomba j7 funciona em **4 camadas integradas**:
+
+| Camada | O que faz no dia a dia | O que existe por baixo |
+|---|---|---|
+| **1. Sensores & Motores** | Move as rodas, detecta escadas/degraus, toques no para-choque, tapetes, sujeira e estado da bateria | 3 controladores dedicados (**Mobilidade**, **Segurança Física** e **Energia**), sensores de roda, giroscópio **Bosch BMI088** e sensor óptico de piso |
+| **2. Núcleo Inteligente** | Coordena todos os processos do robô em tempo real | Processador **Qualcomm QCS404** (ARM64) rodando **Linux 4.14** + arquitetura modular em **ROS 2** |
+| **3. Visão & Mapeamento** | Enxerga obstáculos à frente, constrói o mapa da casa, identifica cômodos e encontra a base | Câmera frontal `640×480` + IA local para **19 obstáculos**, **85 objetos/móveis**, **8 tipos de cômodo**, reconhecimento de portas e retorno visual à base |
+| **4. Nuvem & Automação** | Permite controlar por aplicativo, sincronizar mapas, agendar limpezas e integrar com casa inteligente | Conectividade Wi-Fi/BLE, APIs de Nuvem da iRobot e protocolo **MQTT/TLS local** (`porta 8883`) compatível com Home Assistant |
+
+---
+
+## ☁️ Como Melhorar e Automatizar o seu Robô
+
+Como o firmware de fábrica do j7 é assinado digitalmente pela iRobot (Secure Boot), **o caminho mais poderoso, seguro e acessível para qualquer pessoa melhorar o robô hoje** é através de **integrações de Nuvem, Automação e Orquestração Inteligente**:
+
+- **🏠 Integração com Casa Inteligente (Home Assistant):** Usando projetos abertos da comunidade compatíveis com o j7 — como [`ha_roomba_plus`](https://github.com/johnnyh1975/ha_roomba_plus) (MIT) e [`pschmitt/roombapy`](https://github.com/pschmitt/roombapy) (MIT) — você combina controle local rápido com mapas e favoritos da nuvem.
+- **🧠 Orquestração de Micro-Missões:** Em vez de mandar o robô limpar a casa inteira de uma vez (onde a bateria cai e o mapeamento acumula desvios), você pode automatizar limpezas por blocos curtos de 1 a 2 cômodos, pausar durante reuniões, limpar apenas quando ninguém está em casa ou enviar alertas inteligentes se ele travar.
+- **📈 Diagnóstico e Otimização Real:** Saber exatamente o que a câmera do j7 consegue (e não consegue) reconhecer ajuda a configurar rotinas, zonas proibidas e iluminação de forma muito mais eficiente.
+- **🔬 Estudo e Simulação Aberta:** Pesquisadores e estudantes podem usar o mapeamento arquitetural deste repositório para estudar robótica moderna (ROS 2, vSLAM, planejamento de cobertura e aprendizado por reforço) e testar ideias em simulação.
+
+---
+
+## 🔬 O que Descobrimos por Dentro
+
+Abaixo está o resumo consolidado do nosso estudo técnico sobre a versão de referência **`24.29.3`** (`sapphire-24.29.03.signed`):
+
+### Destaques em Números
+| Item Estudado | Resultado Verificado | Referência |
+|---|---:|---|
+| **Partições do pacote OTA (`Otps`)** | `13` partições verificadas (RSA-4096 + SHA-256) | [`otps_manifest.json`](./firmware/manifests/otps_manifest.json) |
+| **Arquivos no sistema Linux (`SquashFS`)** | `15.984` entradas catalogadas | [`rootfs_inventory.json`](./firmware/manifests/rootfs_inventory.json) |
+| **Módulos & funções C++ mapeados** | **`79.538`** símbolos (`cleantrack` + `mobility-plugins`) | [`ARCHITECTURE.md`](./ARCHITECTURE.md) |
+| **Contratos de mensagens ROS 2 (`brewst`)** | **`258`** definições (`.msg`, `.srv`, `.action`) | [`research/navigation/`](./research/navigation/README.md) |
+| **Modelos de IA rodando no próprio robô** | **19 obstáculos** + **85 móveis** + **8 cômodos** + **2 políticas RL** | [`research/computer-vision/`](./research/computer-vision/README.md) |
+
+### O que a Câmera e a IA do Roomba j7 Reconhecem Localmente
+
+<details>
+<summary><strong>👁️ Clique para expandir: lista completa de obstáculos, cômodos e modelos de IA on-device</strong></summary>
+
+1. **Desvio Óptico de Obstáculos (YOLOX 640×480 acelerado no DSP Qualcomm SNPE — 19 classes):**
+   `toys`, `pet_waste`, `bag`, `cables`, `cloth`, `unknown`, `cat`, `dry_debris`, `curtain`, `dog`, `litter_box`, `liquid`, `person`, `pet_bowl`, `robot`, `robot_dock`, `shoes`, `socks`, `threshold` + classificador **Sight-Touch** (`go` / `slow`).
+2. **Compreensão de Cena e Móveis (SSD-MobileNetV3 via TFLite — 85 objetos + 8 cômodos):**
+   - **8 tipos de cômodo:** `living_room`, `bedroom`, `kitchen`, `dining_room`, `hallway`, `bathroom`, `staircase`, `office`.
+   - **Exemplos de móveis/elementos mapeados:** `bed`, `sofa`, `toilet`, `table/dining`, `chair/*`, `doorway/open`, `doorway/closed`, `stairs/going_down`, `stairs/going_up`, `refrigerator`, `oven`, `dishwasher`, `washing_machine_or_dryer`.
+3. **Recuperação por Aprendizado por Reforço (treinado no simulador MuJoCo → TFLite):**
+   - **Escape de *High-Center* (`RLWheelDropReflex`):** usa 5 quadros de histórico dos sensores de roda/inclinação/para-choque para comandar velocidades contínuas nas rodas e destravar de pés de cadeira/bases.
+   - **Travessia de Soleiras (`rl-threshold-traversal`):** aprende a cruzar desníveis entre cômodos usando histórico de pose e velocidade das rodas.
+4. **Localizador de Portas 3D (`vis_edge_map::door_locator`):** reconstrução geométrica de linhas 3D e detecção de vãos de porta.
+
+</details>
+
+<details>
+<summary><strong>🗺️ Clique para expandir: diagrama técnico detalhado da arquitetura interna (Mermaid)</strong></summary>
 
 ```mermaid
 flowchart TB
-    subgraph HW["⚙️ Hardware — Qualcomm QCS40x + 3 MCUs Auxiliares"]
+    subgraph HW["Hardware — Qualcomm QCS404/QCS40x + 3 MCUs Auxiliares"]
         SOC["Qualcomm QCS404 / QCS40x<br/>ARM64 Cortex-A53 + Hexagon DSP"]
         CAM["Câmera Frontal UVC 640×480<br/>ISP Generalplus (1b3f:8003)"]
-        MCUS["MCUs Auxiliares (firmwares .enc cifrados)<br/>Mobility (EP1/PP_EP2/GD32F4) · Safety · Power · Clean Base"]
+        MCUS["MCUs Auxiliares (Mobility · Safety · Power) + Clean Base"]
     end
 
-    subgraph OS["🐧 Linux 4.14.162 ARM64 + Conectividade (/opt/irobot/bin/)"]
-        MOSQ["mosquitto v1.4.11<br/>MQTT 3.1.1 Local (TLS :8883)"]
+    subgraph OS["Linux 4.14.162 ARM64 + Conectividade"]
+        MOSQ["Mosquitto MQTT 3.1.1 (TLS :8883)"]
         DAEMONS["connectivity_manager · local_manager · cloud_manager<br/>network_manager · bluetooth_manager · ota_manager · scheduler"]
     end
 
-    subgraph CT["🤖 Stack Robótico — /opt/irobot/cleantrack/ (ROS 2 + FastDDS)"]
-        MOBP["libmobility-plugins.so (7,5 MB · 8.217 símbolos)<br/>Wheels · IMU BMI088 · Mouse Óptico · Slip · Cliff · Bumper · Safety"]
-        VSLAM["vSLAM & Localização (Ceres + GTSAM)<br/>VisualOdometryMono · MLDB/BRIEF · GraphSLAM · RefPoseMap · SQLite PMap"]
-        MAP["Mapeamento & Portas<br/>GridManager · ElevationGrid · RoomSegMap · door_locator (3D RANSAC)"]
-        CV["Visão Computacional & ML On-Device<br/>SNPE DSP: YOLOX 640×480 (19 obstáculos + Sight-Touch)<br/>TFLite CPU: SSD-MobileNetV3 (85 objetos / 8 cômodos) + Clutter + RL MuJoCo"]
-        PLAN["Planejamento, Cobertura & Docking<br/>RoomsegHybrid · OpenAreaPlanner · MultiRankTask · TrajectoryTree<br/>snake · walle · koz_overseer · ApriltagDock"]
+    subgraph CT["Stack Robótico — /opt/irobot/cleantrack/ (ROS 2 + FastDDS)"]
+        MOBP["libmobility-plugins.so (8.217 símbolos)<br/>Rodas · IMU BMI088 · Sensor Óptico · Derrapagem · Segurança"]
+        VSLAM["vSLAM & Localização (Ceres + GTSAM GraphSLAM)<br/>VisualOdometryMono · MLDB/BRIEF · RefPoseMap · SQLite PMap"]
+        MAP["Mapeamento & Portas<br/>GridManager · ElevationGrid · RoomSegMap · door_locator 3D"]
+        CV["Visão & ML On-Device<br/>SNPE DSP: YOLOX (19 obstáculos) · TFLite CPU: VSU (85 objetos) + RL MuJoCo"]
+        PLAN["Planejamento, Cobertura & Retorno à Base<br/>RoomsegHybrid · OpenAreaPlanner · TrajectoryTree · snake · walle · ApriltagDock"]
     end
 
     SOC --- OS
-    CAM -->|V4L2| VSLAM & CV
-    MCUS <-->|Protocolo Serial| MOBP
+    CAM --> VSLAM & CV
+    MCUS <--> MOBP
     DAEMONS <--> MOSQ
     MOSQ <--> CT
     MOBP <--> VSLAM & PLAN
     VSLAM & MAP & CV <--> PLAN
 ```
 
-> [!TIP]
-> Para a visão detalhada de inicialização (`start-connectivity.sh`, `start-cleantrack.sh`, `sei.sh`), fluxo completo de sensores até atuadores e perfil de hardening ELF via REA, consulte [`ARCHITECTURE.md`](./ARCHITECTURE.md).
-
----
-
-## 📦 Anatomia do Firmware `Otps`
-
-O arquivo `sapphire-24.29.03.signed` utiliza o formato TLV proprietário **`Otps`** (`Generated with otagen v2.0`). Ele **não é criptografado**, mas cada partição (`Otim`) possui metadados assinados (`Otis` — **RSA-4096 / SHA-256**, `CN=Code Signing Cert 1 V2A, OU=HBU, O=iRobot Corporation`) e hash SHA-256 individual (`Iexh`).
-
-<details>
-<summary><strong>📂 Ver tabela completa das 13 partições extraídas e verificadas criptograficamente</strong></summary>
-
-| Índice | Key Type | Partição | Formato / Arquitetura | Tamanho (Bytes) | SHA-256 & RSA-4096 |
-|---:|---|---|---|---:|:---:|
-| `00` | `J` | `DEVCFG` | ELF64 AArch64 | 38.640 | ✅ Verified |
-| `01` | `A` | `TZ` (TrustZone / QSEE) | ELF64 AArch64 | 1.601.536 | ✅ Verified |
-| `02` | `B` | `RPM` (`RPM.BF`) | ELF32 ARM | 191.264 | ✅ Verified |
-| `03` | `C` | `ABL` (Android Bootloader) | ELF32 ARM | 151.552 | ✅ Verified |
-| `04` | `D` | **`SYSTEM`** (RootFS, 15.984 entradas) | **SquashFS 4.0 LE (gzip)** | **238.825.472** | ✅ Verified |
-| `05` | `E` | **`KERNEL`** (`Image.gz` 24,4 MB + DTB 598 KB) | **Android BootImg** | **9.670.656** | ✅ Verified |
-| `06` | `F` | `STUBL` (iRobot Stub Loader) | ELF32 ARM | 1.952.164 | ✅ Verified |
-| `07` | `G` | `CMNLIB` (TrustZone 32-bit) | ELF32 ARM | 393.896 | ✅ Verified |
-| `08` | `H` | `CMNLIB64` (TrustZone 64-bit) | ELF64 AArch64 | 511.492 | ✅ Verified |
-| `09` | `K` | `KM` (Keymaster) | ELF64 AArch64 | 143.666 | ✅ Verified |
-| `10` | `L` | `PMIC` | ELF32 ARM | 33.976 | ✅ Verified |
-| `11` | `M` | `STORSEC` | ELF32 ARM | 20.477 | ✅ Verified |
-| `12` | `N` | `UEFI_SEC` | ELF32 ARM | 128.879 | ✅ Verified |
-
 </details>
 
 <details>
-<summary><strong>🧠 Ver mapa dos principais namespaces C++ identificados em <code>cleantrack</code> (71.321 símbolos)</strong></summary>
+<summary><strong>📦 Clique para expandir: partições do OTA <code>sapphire-24.29.03.signed</code> e achados iniciais de navegação</strong></summary>
 
-| Subsistemas / Namespaces | Símbolos | Função Arquitetural |
-|---|---:|---|
-| `ceres` · `gtsam` (`Pose3`) | `1.451` / `1.018` | Otimização não linear, Bundle Adjustment e Factor-Graph SLAM |
-| `slam::*` · `SLAMBackend` · `SLAM_State` | `1.519+` | `VisualOdometryMono`, extratores `MLDB`/`BRIEF`, `GraphSLAM`, `ObsValidator`, `RefPoseMap` |
-| `coverage::*` · `strategy::*` | `1.811+` | `RoomsegHybridCoverageStrategy`, `OpenAreaPlanner`, `MultiRankTask`, `CoverageStatesTracker` |
-| `mapping::*` · `roomseg::*` · `semantic::*` | `1.766+` | `GridManager`, `SpatialMapperCompound`, `ProbOccPropCellInternal`, `RoomSegMap`, `RegionGraph` |
-| `MotionControl::*` · `bfw::*` · `walle` · `snake` | `1.265+` | Controle de movimento, `RLWheelDropReflex`, *Behavior Framework*, seguimento de parede e faixas |
-| `vis_edge_map::door_locator` | `342` | Detecção geométrica 3D de portas (Edge Drawing + ponto de fuga + RANSAC) |
-| `save_load::*` · `persistent::*` | `571+` | Persistência de Smart Maps (`PMapManager`, `MapDatabaseManagerSQLite`) |
-| `docking::*` · `DockTracking::*` · `koz_overseer` | `454+` | Retorno à base via AprilTag/IR/BLE e gerenciamento de Keep-Out Zones |
+- **13 partições verificadas:** `DEVCFG`, `TZ`, `RPM`, `ABL`, `SYSTEM` (SquashFS 238,8 MB), `KERNEL` (Android BootImg 9,67 MB / Linux 4.14.162 ARM64 + 4.949 opções `IKCONFIG`), `STUBL`, `CMNLIB`, `CMNLIB64`, `KM`, `PMIC`, `STORSEC`, `UEFI_SEC`.
+- **2 pistas algorítmicas observadas nas definições ROS 2 `brewst` (para estudo na Auditoria #1):**
+  1. `ApriltagDock.action`: os códigos de parada `AD_NO_DOCK=4` e `AD_MISALIGNED=4` compartilham o mesmo valor `4`.
+  2. `Undock.action`: o giro padrão ao sair da base está configurado como `3.1514` rad em vez de $\pi \approx 3.14159$.
+- **Sobre a versão `24.29.6`:** listada na base de suporte da iRobot (Error 352), porém sem pacote público `sapphire-24.29.06.signed` disponível no CDN/arquivo (apenas os irmãos `stingray-24.29.06` e `ruby-24.29.06` estão publicados — detalhes em [`RESEARCH.md`](./RESEARCH.md)).
 
 </details>
 
 ---
 
-## 👁️ Visão Computacional e IA On-Device
+## 🗂️ Guia da Documentação
 
-O Roomba j7 executa toda a sua pilha de percepção e recuperação por Aprendizado por Reforço **localmente no hardware**, via iRobot Inference Engine v3.0 (`libSNPE.so` + `libirobot-tensorflowlite.so`):
-
-| Modelo | Framework & Acelerador | Entrada | Tamanho | Finalidade |
-|---|---|---|---:|---|
-| **PrecisionVision (ODOA)** | **SNPE / Hexagon DSP** | `1×480×640×3` | `10,03 MB` | **YOLOX** quantizado (strides 8/16/32) com **19 classes de obstáculos** + classificador **Sight-Touch (`go`/`slow`)** |
-| **Scene Understanding (VSU)** | **TFLite / CPU** | `1×480×640×3` | `4,99 MB` | **SSD-MobileNetV3** com **85 objetos/móveis** e **8 tipos de cômodos**, projetados no mapa com Mean-Shift + oclusão log-odds |
-| **High-Center Escape (RL)** | **TFLite / CPU (`ENGINE_RL`)** | `1×35` | `275 KB – 4,29 MB` | Políticas **SAC treinadas no MuJoCo** (5 frames de `wheel_drop`, `pitch`, `roll`, `bump` → velocidades L/R `[-300, 300] mm/s`) |
-| **Threshold Traversal (RL)** | **TFLite / CPU (`ENGINE_RL`)** | `1×45` | `4,31 MB` | Política RL treinada no MuJoCo (5 frames de pose + velocidades medidas/comandadas → travessia de soleiras) |
-| **Clutter Classifier** | **TFLite / CPU** | `1×21×21×1` | `30,9 KB` | Mini CNN binária (`clutter` vs `no-clutter`) |
-| **Door Locator (Geométrico)** | **C++ (`vis_edge_map`)** | `640×480` | — | Edge Drawing + vanishing point + reconstrução de linhas 3D + RANSAC |
-
-<details>
-<summary><strong>🏷️ Ver taxonomia exata das 19 classes ODOA e 8 classes de cômodos</strong></summary>
-
-- **ODOA (`irobot_objects_v6_subset_prod_odoa_v2`, 19 classes):** `toys`, `pet_waste`, `bag`, `cables`, `cloth`, `unknown`, `cat`, `dry_debris`, `curtain`, `dog`, `litter_box`, `liquid`, `person`, `pet_bowl`, `robot`, `robot_dock`, `shoes`, `socks`, `threshold`.
-- **Sight-Touch (`irobot_sight_touch_v1`):** `go`, `slow`.
-- **Classificador de Cômodos (`irobot_rooms_prod_v1`, 8 classes):** `living_room`, `bedroom`, `kitchen`, `dining_room`, `hallway`, `bathroom`, `staircase`, `office`.
-- **VSU (`irobot_objects_prod_vsu_v1`, 85 classes):** inclui `bed`, `sofa`, `toilet`, `table/dining`, `chair/*`, `doorway/open`, `doorway/closed`, `stairs/going_down`, `stairs/going_up`, `refrigerator`, `oven`, `dishwasher`, `washing_machine_or_dryer`, entre outros.
-
-</details>
+| Arquivo / Pasta | Conteúdo |
+|---|---|
+| [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Arquitetura técnica completa, fluxo de sensores até atuadores e diagramas Mermaid |
+| [`RESEARCH.md`](./RESEARCH.md) | Estudo de 8 projetos open-source do ecossistema, licenças SPDX e compatibilidade com o j7 |
+| [`research/`](./research/navigation/README.md) | Notas temáticas separadas: [Navegação](./research/navigation/README.md), [vSLAM](./research/slam/README.md), [Mapeamento](./research/mapping/README.md), [Planejamento](./research/path-planning/README.md) e [Visão Computacional](./research/computer-vision/README.md) |
+| [`audits/`](./audits/AUDIT_METHODOLOGY.md) | [Metodologia de auditoria com IA](./audits/AUDIT_METHODOLOGY.md) e [Plano da Auditoria #1 de Navegação](./audits/FIRST_NAVIGATION_AUDIT_PLAN.md) |
+| [`tools/`](./tools/extraction/extract_otps.py) | Scripts reutilizáveis de análise OTA (`extract_otps.py`), inventário SquashFS (`inventory_squashfs.py`) e descompilação headless com cache (`decompile_incremental.py`) |
+| [`docs/ENVIRONMENT_INVENTORY.md`](./docs/ENVIRONMENT_INVENTORY.md) | Inventário validado de ferramentas (Windows + WSL2 Ubuntu 24.04 + Ghidra 12.2 + REA) |
+| [`ROADMAP.md`](./ROADMAP.md) | Planejamento em milestones (`M0` → `M4`) |
+| [`AGENTS.md`](./AGENTS.md) | Manual operacional para colaboração com agentes de IA |
 
 ---
 
-## 🔍 Achados Preliminares & Descompilação Headless
+## 🛠️ Como Estudar e Contribuir
 
-### Pipeline Incremental de Descompilação (PyGhidra + Ghidra 12.2)
-Construímos e validamos o pipeline [`tools/decompilation/decompile_incremental.py`](./tools/decompilation/decompile_incremental.py) com projetos persistentes do Ghidra, cache por SHA-256 (`decompile_cache.json`) e exportação filtrada por módulo para otimizar o uso de contexto em auditorias multiagente:
-- ✅ `ota_manager` — **60 funções** descompiladas em `20,6s` (com *cache hit* instantâneo validado);
-- ✅ `libmobility-plugins.so` — **65 funções em 10 módulos** (`SlipPlugin`, `WheelsPlugin`, `SafetyPlugin`, `ImuPlugin`, `MousePlugin`, `CliffPlugin`, `BumperPlugin`, `StallPlugin`, `WheelDropPlugin`, `class_loader_impl`).
-
-### Pistas Concretas já Observadas nos Schemas ROS 2 `brewst`
-Antes mesmo da auditoria profunda em C++ (Milestone 1), duas anomalias reais foram identificadas nas definições `.action` do firmware:
-
-| ID | Categoria | Localização | Observação Verificada |
-|---|---|---|---|
-| **Lead #1** | `NAV-LOGIC` | `brewst/action/ApriltagDock.action` | `AD_NO_DOCK=4` e `AD_MISALIGNED=4` compartilham exatamente o **mesmo código numérico (`4`)**, tornando os dois modos de falha indistinguíveis em `stop_reason`. |
-| **Lead #2** | `NAV-MATH` | `brewst/action/Undock.action` | O giro de 180° ao sair da base usa `turn_in_place_angle_rad = 3.1514` em vez de $\pi \approx 3.14159$ (+0,56°). |
-
----
-
-## 🌐 Ecossistema, Versão `24.29.6` e Continuidade Real
-
-> [!NOTE]
-> A auditoria completa de licenças (SPDX) e compatibilidade dos 8 repositórios estudados está em [`RESEARCH.md`](./RESEARCH.md).
-
-- **Disponibilidade da `24.29.6` (verificada em 14/12/2026):** Embora a KB 32666 da iRobot liste `24.29.6` (correção de falso Error 352) para j5/j6/j7, **não existe** `sapphire-24.29.06.signed` público no CDN da iRobot (`HTTP 403`) nem no `irobot-firmware-archive`. Contudo, **`stingray-24.29.06.signed`** compartilha a mesma base `qcs40x`/`sextant-7.37.0` e tem **as 11 partições Qualcomm de bootloader/TZ idênticas bit a bit** ao `sapphire-24.29.03`, servindo como referência para análise diferencial.
-- **Valetudo:** Zero suporte a qualquer modelo iRobot/Roomba.
-- **Secure Boot vs. Continuidade Prática:**
-  - **Firmware modificado no hardware original:** Bloqueado por hardware (**Qualcomm Secure Boot**, eFuses `production_fused`, verificação RSA-4096 em `SBL1`/`TZ`/`STUBL` e MCUs auxiliares cifrados `.enc`).
-  - **Caminho prático imediato:** Controle e orquestração **100% locais via MQTT 3.1.1 / TLS porta `8883`** usando `pschmitt/roombapy >= 2.0.2` ou `johnnyh1975/ha_roomba_plus` (após obter `BLID` + `password` uma única vez pela conta iRobot).
-
----
-
-## 🗂️ Estrutura do Repositório
-
-```text
-roomba-j7/
-├── docs/
-│   ├── assets/                        # Banner e ilustração arquitetural (Nano Banana)
-│   └── ENVIRONMENT_INVENTORY.md       # Inventário validado do toolchain (Windows + WSL2)
-├── firmware/
-│   └── manifests/
-│       ├── otps_manifest.json         # Manifesto verificado das 13 partições + SHA-256 + cert X.509
-│       └── rootfs_inventory.json      # Inventário das 15.984 entradas do SquashFS
-├── tools/
-│   ├── extraction/
-│   │   ├── extract_otps.py            # Parser, verificador RSA-4096/SHA-256 e extrator de Otps
-│   │   └── inventory_squashfs.py      # Inventário SquashFS cross-platform (sem exigir mount/root)
-│   ├── decompilation/
-│   │   └── decompile_incremental.py   # Pipeline PyGhidra + Ghidra 12.2 com cache SHA-256
-│   └── automation/
-│       └── run_recon.py               # Runner reproduzível de extração, descompilação e testes
-├── research/
-│   ├── navigation/README.md           # MotionControl, bfw, walle, snake, koz_overseer, docking
-│   ├── slam/README.md                 # vSLAM (MLDB/BRIEF), Ceres, GTSAM, BMI088, MouseRaw
-│   ├── mapping/README.md              # GridManager, ElevationGrid, RoomSegMap, door_locator 3D
-│   ├── path-planning/README.md        # RoomsegHybrid, OpenAreaPlanner, MultiRankTask, TrajectoryTree
-│   └── computer-vision/README.md      # ODOA YOLOX SNPE (19), VSU (85), RL MuJoCo
-├── audits/
-│   ├── AUDIT_METHODOLOGY.md           # Taxonomia de 12 defeitos + protocolo multiagente zero-trust
-│   └── FIRST_NAVIGATION_AUDIT_PLAN.md # Plano dos 4 Work Packages da Auditoria #1
-├── tests/
-│   └── test_firmware_integrity.py     # Suíte pytest de validação de integridade
-├── ARCHITECTURE.md                    # Arquitetura completa + diagramas Mermaid
-├── RESEARCH.md                        # Pesquisa do ecossistema, licenças SPDX e 24.29.6
-├── ROADMAP.md                         # Milestones M0 -> M4
-├── AGENTS.md                          # Manual operacional para agentes de IA
-├── requirements.txt                   # Dependências Python
-└── LICENSE                            # MIT License
-```
-
----
-
-## 🚀 Como Reproduzir
-
-### Pré-requisitos
-- **Python 3.12+**, **Ghidra 12.2+** (`GHIDRA_INSTALL_DIR`) e **JDK 25 64-bit** (`JAVA_HOME`)
-- **Linux ou WSL2 Ubuntu 24.04** com `squashfs-tools`, `binutils-multiarch`, `binwalk`, `unblob`, `radare2`, `qemu-user-static`, `gdb-multiarch`, `cppcheck`
-- **Opcional:** REA CLI (`npm i -g rea-agents`)
-- Sua própria cópia local de `sapphire-24.29.03.signed` em `firmware/original/sapphire-24.29.03.signed` *(gitignored)*.
-
-### Comandos
+Qualquer pessoa pode clonar este repositório para estudar os manifestos, rodar os testes, propor melhorias na documentação ou criar módulos abertos de automação/nuvem!
 
 ```powershell
-# 1. Clonar e configurar o ambiente Python
+# 1. Clonar o repositório
 git clone https://github.com/felipeassump22/roomba-j7.git
 cd roomba-j7
+
+# 2. Criar ambiente virtual Python e instalar dependências
 python -m venv .venv
 .\.venv\Scripts\pip.exe install -r requirements.txt
 
-# 2. Verificar assinaturas RSA-4096/SHA-256 e extrair as 13 partições do Otps
+# 3. Validar os manifestos e testes de integridade
+.\.venv\Scripts\pytest.exe -v .\tests
+```
+
+<details>
+<summary><strong>⚙️ Comandos avançados (para quem possui uma cópia local do arquivo OTA para estudo offline)</strong></summary>
+
+Coloque sua cópia local em `firmware/original/sapphire-24.29.03.signed` *(ignorado pelo Git)* e execute:
+
+```powershell
+# Verificar assinaturas e extrair partições localmente
 .\.venv\Scripts\python.exe .\tools\extraction\extract_otps.py `
   .\firmware\original\sapphire-24.29.03.signed `
   -o .\firmware\extracted\partitions `
   -m .\firmware\manifests\otps_manifest.json
 
-# 3. Extrair o RootFS SquashFS (Linux / WSL2)
+# Extrair SquashFS (Linux / WSL2)
 unsquashfs -d firmware/extracted/rootfs firmware/extracted/partitions/04_system.squashfs
 
-# 4. Rodar descompilação headless incremental com cache SHA-256
+# Rodar análise headless incremental com Ghidra 12.2 + PyGhidra (com cache SHA-256)
 .\.venv\Scripts\python.exe .\tools\decompilation\decompile_incremental.py `
   .\firmware\extracted\rootfs\opt\irobot\cleantrack\lib\libmobility-plugins.so `
   --project-dir .\reverse-engineering\ghidra `
   --project-name libmobility_plugins `
   --output-dir .\reverse-engineering\decompiled `
   --filter "SlipPlugin|WheelsPlugin|SafetyPlugin|ImuPlugin|MousePlugin|CliffPlugin|BumperPlugin|StallPlugin|WheelDropPlugin"
-
-# 5. Validar a suíte de testes de integridade
-.\.venv\Scripts\pytest.exe -v .\tests
 ```
+
+</details>
 
 ---
 
 ## 🗺️ Roadmap
 
-| Milestone | Status | Objetivo |
+| Fase | Status | Foco Principal |
 |---|:---:|---|
-| **M0 — Ambiente, Preservação & Reconhecimento** | ✅ Concluído | Toolchain Windows + WSL2, extração `Otps`/SquashFS/Kernel, mapa arquitetural, pipeline PyGhidra e arquivo público. |
-| **M1 — Primeira Auditoria de Navegação** | 🔜 Próximo | Auditoria multiagente em 4 frentes (Mobilidade/Derrapagem, vSLAM, Cobertura/KOZ, Docking/RL) + Verificador independente. |
-| **M2 — Simulador *Clean-Room*** | ⏳ Planejado | Simulador cinemático compatível com interfaces `brewst` para reproduzir defeitos e validar melhorias algorítmicas. |
-| **M3 — Análise Diferencial & Telemetria Local** | ⏳ Planejado | Diff com builds históricos / `stingray-24.29.06` + correlação read-only via MQTT local (`roombapy`). |
-| **M4 — Continuidade Comunitária Aberta** | ⏳ Planejado | Ferramentas *clean-room* (orquestrador local de micro-missões, telemetria, servidor MCP e documentação ROS 2 aberta). |
-
-Veja o plano completo em [`ROADMAP.md`](./ROADMAP.md) e [`audits/FIRST_NAVIGATION_AUDIT_PLAN.md`](./audits/FIRST_NAVIGATION_AUDIT_PLAN.md).
+| **M0 — Estudo Inicial & Arquitetura** | ✅ Concluído | Mapeamento completo do Roomba j7 (`24.29.3`), ferramentas de análise, documentação aberta e testes. |
+| **M1 — Auditoria dos Algoritmos de Navegação** | 🔜 Próximo | Estudo aprofundado de derrapagem, vSLAM, planejamento de cobertura e retorno à base. |
+| **M2 — Automação Inteligente & Nuvem** | ⏳ Planejado | Guias e módulos abertos para orquestração via Home Assistant / Nuvem / MQTT local (micro-missões, telemetria e alertas). |
+| **M3 — Simulação Educativa** | ⏳ Planejado | Simulador aberto em Python para testar ideias de navegação e cobertura de forma visual e segura. |
 
 ---
 
 <div align="center">
-  <sub>Documentação e ferramentas autorais licenciadas sob <a href="./LICENSE">MIT</a> • Baseado em evidências verificáveis da plataforma <code>sapphire</code> (`24.29.3`)</sub>
+  <sub>Feito para fins educativos e estudo aberto de robótica • Licença <a href="./LICENSE">MIT</a> • Contribuições e Pull Requests são muito bem-vindos! 🌿</sub>
 </div>
