@@ -1,9 +1,13 @@
-# Sapphire Project — Roomba j7 (`sapphire`) Technical Architecture (`ARCHITECTURE.md`)
+# Sapphire Project — Roomba j7 (`sapphire`) Technical Architecture
 
-> **Firmware Baseline:** `sapphire-24.29.03.signed` (SHA-256: `017dbfa4578541228c3503348e8d13920c3bf93351373d49faa087fe4ae43e0a`)  
-> **OS Version:** `linux+sextant-7.37.0_release+Firmware-Production+247` (`Linux 4.14.162`, `aarch64`, OpenEmbedded/Yocto)  
-> **Product Version:** `24.29.3+2024-10-12-90de807ae9a+Firmware-Production+247`  
-> **Evidence Basis:** All architectural claims below are derived directly from the extracted `Otps` OTA partitions, DTB (`qcom,qcs404-iot`), REA kernel config (`ev_4d50e0e1...`), SquashFS rootfs, ROS 2 `brewst` IDL definitions (258 files), ML JSON configs, and 79,538 demangled C++ symbols across `cleantrack` (71,321) and `libmobility-plugins.so` (8,217).
+> [!NOTE]
+> **Firmware Baseline:** `sapphire-24.29.03.signed` · SHA-256 `017dbfa4578541228c3503348e8d13920c3bf93351373d49faa087fe4ae43e0a`  
+> **OS / Product:** `linux+sextant-7.37.0_release+Firmware-Production+247` (`Linux 4.14.162`, `aarch64`) · `24.29.3+2024-10-12-90de807ae9a+Firmware-Production+247`  
+> **Evidence Basis:** Verified directly from extracted `Otps` OTA partitions, DTB (`qcom,qcs404-iot`), REA kernel config (`ev_4d50e0e1...`), SquashFS rootfs, 258 ROS 2 `brewst` IDLs, ML JSON configs, and **79,538 demangled C++ symbols**.
+
+<p align="center">
+  <img src="./docs/assets/architecture-visual.png" alt="Roomba j7 Exploded Architecture Stack" width="100%" />
+</p>
 
 ---
 
@@ -158,7 +162,44 @@ All inference runs locally via `inference::*` (`libinference-generated-proto.so`
 
 ---
 
-## 5. Binary Hardening & Build Profile (REA Evidence)
+## 5. Navigation & Sensor-to-Actuator Pipeline
+
+```mermaid
+flowchart LR
+    subgraph SENSORS["Sensors & Aux MCUs"]
+        ENC["Wheel Encoders<br/>(WheelTicks)"]
+        IMU["Bosch BMI088 IMU<br/>(ImuAngularVel / ZRO Bias)"]
+        MOUSE["Optical Floor Sensor<br/>(MouseRaw + last_squal)"]
+        CAM["Front UVC Camera<br/>(640x480 RGB/YUV)"]
+        SAFE["Cliff / Bumper / WheelDrop<br/>(Safety MCU Interlocks)"]
+    end
+
+    subgraph FUSION["Localization & Perception"]
+        DR["Dead Reckoning & Slip<br/>(SlipPlugin / ClockSyncStats)"]
+        VSLAM["vSLAM Frontend + Backend<br/>(MLDB/BRIEF + Ceres + GTSAM)"]
+        ODOA["SNPE Hexagon DSP<br/>(YOLOX 19 Obstacles + Sight-Touch)"]
+        VSU["TFLite CPU<br/>(SSD-MobileNetV3 85 Obj + 8 Rooms)"]
+        DOOR["3D Door Locator<br/>(Edge Drawing + RANSAC)"]
+    end
+
+    subgraph DECISION["Mapping, Planning & Control"]
+        MAP["Anchored RefPoseMap<br/>(GridManager + RoomSegMap + PMap)"]
+        STRAT["Coverage & Path Planning<br/>(RoomsegHybrid + MultiRankTask + KOZ)"]
+        TRAJ["Local Control & Docking<br/>(TrajectoryTree + snake + walle + ApriltagDock)"]
+        RL["MuJoCo RL Reflexes<br/>(High-Center SAC + Threshold Traverse)"]
+    end
+
+    ENC & IMU & MOUSE --> DR
+    DR & CAM --> VSLAM
+    CAM --> ODOA & VSU & DOOR
+    VSLAM & VSU & DOOR --> MAP
+    MAP & ODOA --> STRAT
+    STRAT --> TRAJ
+    SAFE & DR --> RL
+    TRAJ & RL -->|"WheelCommand (L/R vel + accel)"| ENC
+```
+
+## 6. Binary Hardening & Build Profile (REA Evidence)
 
 Static inspection via REA CLI (`inspect_binary_hardening`, `inspect_elf_notes`) and `readelf`:
 - Architecture: **AArch64 Little-Endian** (`ELF64`, Linux GNU/SYSV) for all user-space binaries in `/opt/irobot/bin` and `/opt/irobot/cleantrack/`.
