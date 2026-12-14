@@ -15,18 +15,18 @@ Estudo aberto e educativo sobre como o Roomba j7 funciona por dentro, com ferram
 [![Tests](https://img.shields.io/badge/Tests-pytest%20passing-78BE20?style=for-the-badge)](./tests/test_firmware_integrity.py)
 
 <p>
-  <a href="#sobre-o-projeto">Sobre</a> ·
-  <a href="#como-o-roomba-j7-funciona">Como funciona</a> ·
-  <a href="#automação-e-melhorias-via-nuvem">Automação e nuvem</a> ·
-  <a href="#o-que-descobrimos-no-firmware-24293">Descobertas</a> ·
-  <a href="#guia-da-documentação">Documentação</a> ·
-  <a href="#como-estudar-e-contribuir">Contribuir</a> ·
-  <a href="#roadmap">Roadmap</a>
+  <a href="#-sobre-o-projeto">Sobre</a> ·
+  <a href="#-como-o-roomba-j7-funciona">Como funciona</a> ·
+  <a href="#-automação-e-melhorias-via-nuvem">Automação e nuvem</a> ·
+  <a href="#-o-que-descobrimos-no-firmware-24293">Descobertas</a> ·
+  <a href="#-guia-da-documentação">Documentação</a> ·
+  <a href="#-como-estudar-e-contribuir">Contribuir</a> ·
+  <a href="#-roadmap">Roadmap</a>
 </p>
 
 </div>
 
-## Sobre o projeto
+## 🌱 Sobre o projeto
 
 Este repositório reúne um estudo aberto e educativo sobre o iRobot Roomba j7 (`j715020`, plataforma `sapphire`). A ideia nasceu da curiosidade de entender como um robô aspirador doméstico enxerga obstáculos, desenha o mapa da casa e toma decisões de rota sem depender da nuvem o tempo todo.
 
@@ -35,7 +35,7 @@ A documentação e os scripts aqui servem a dois públicos. Quem estuda robótic
 > [!NOTE]
 > Toda a documentação e os scripts autorais usam licença MIT, então qualquer pessoa pode clonar, adaptar e propor melhorias. O repositório não inclui nenhum arquivo proprietário da iRobot: firmwares `.signed`, binários extraídos, modelos de IA e código descompilado ficam de fora pelo [`.gitignore`](./.gitignore). O projeto também não faz jailbreak, não instala firmware modificado no robô físico e mantém intactos todos os mecanismos de segurança de fábrica.
 
-## Como o Roomba j7 funciona
+## 🧩 Como o Roomba j7 funciona
 
 <div align="center">
   <img src="./docs/assets/architecture-visual.png" alt="How Roomba j7 Works: Sensors & Motors, Smart Core, Vision & Mapping, Cloud & Automation" width="90%" />
@@ -52,7 +52,7 @@ O funcionamento do robô se divide em quatro camadas:
 | 3. Visão e mapeamento | Identifica obstáculos à frente, monta o mapa da casa, separa cômodos e guia o retorno à base | Câmera frontal `640×480` com IA local para 19 obstáculos, 85 objetos e móveis, 8 tipos de cômodo, detecção de portas e retorno visual à base |
 | 4. Nuvem e automação | Recebe comandos do aplicativo, sincroniza mapas, agenda limpezas e conversa com sistemas de casa inteligente | Wi-Fi e BLE, APIs de nuvem da iRobot e protocolo MQTT/TLS local (`porta 8883`) compatível com Home Assistant |
 
-## Automação e melhorias via nuvem
+## ☁️ Automação e melhorias via nuvem
 
 O firmware de fábrica do Roomba j7 exige assinatura digital da iRobot (Secure Boot), então você não consegue gravar um firmware próprio no robô. Por isso, a forma prática e segura de melhorar o comportamento dele hoje é atuar na camada de nuvem, casa inteligente e orquestração externa.
 
@@ -62,7 +62,7 @@ Com essa integração, dá para contornar limitações comuns do aplicativo ofic
 
 Conhecer o que a câmera realmente reconhece (e o que ela ignora) ajuda bastante na prática, principalmente ao ajustar zonas proibidas e iluminação dos cômodos. Para estudantes e pesquisadores, o mapeamento arquitetural deste repositório também abre espaço para estudar ROS 2, vSLAM, planejamento de cobertura e aprendizado por reforço em simulação.
 
-## O que descobrimos no firmware `24.29.3`
+## 🔬 O que descobrimos no firmware `24.29.3`
 
 Todos os dados abaixo foram verificados diretamente a partir da imagem `sapphire-24.29.03.signed`.
 
@@ -77,7 +77,7 @@ Todos os dados abaixo foram verificados diretamente a partir da imagem `sapphire
 ### O que a câmera e a IA reconhecem localmente
 
 <details>
-<summary>Lista completa de obstáculos, cômodos e modelos de IA embarcados</summary>
+<summary>👁️ Lista completa de obstáculos, cômodos e modelos de IA embarcados</summary>
 
 1. Desvio óptico de obstáculos (YOLOX 640×480 acelerado no DSP Qualcomm SNPE, 19 classes):
    `toys`, `pet_waste`, `bag`, `cables`, `cloth`, `unknown`, `cat`, `dry_debris`, `curtain`, `dog`, `litter_box`, `liquid`, `person`, `pet_bowl`, `robot`, `robot_dock`, `shoes`, `socks`, `threshold`, além do classificador Sight-Touch (`go` e `slow`).
@@ -92,7 +92,7 @@ Todos os dados abaixo foram verificados diretamente a partir da imagem `sapphire
 </details>
 
 <details>
-<summary>Diagrama técnico da arquitetura interna (Mermaid)</summary>
+<summary>🗺️ Diagrama técnico da arquitetura interna (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -127,7 +127,7 @@ flowchart TB
 </details>
 
 <details>
-<summary>Partições do OTA <code>sapphire-24.29.03.signed</code> e achados iniciais de navegação</summary>
+<summary>📦 Partições do OTA <code>sapphire-24.29.03.signed</code> e achados iniciais de navegação</summary>
 
 O pacote OTA reúne 13 partições verificadas: `DEVCFG`, `TZ`, `RPM`, `ABL`, `SYSTEM` (SquashFS de 238,8 MB), `KERNEL` (Android BootImg de 9,67 MB com Linux 4.14.162 ARM64 e 4.949 opções `IKCONFIG`), `STUBL`, `CMNLIB`, `CMNLIB64`, `KM`, `PMIC`, `STORSEC` e `UEFI_SEC`.
 
@@ -139,7 +139,7 @@ A versão `24.29.6` aparece na página de suporte da iRobot como correção do E
 
 </details>
 
-## Guia da documentação
+## 🗂️ Guia da documentação
 
 | Arquivo ou pasta | Conteúdo |
 |---|---|
@@ -152,7 +152,7 @@ A versão `24.29.6` aparece na página de suporte da iRobot como correção do E
 | [`ROADMAP.md`](./ROADMAP.md) | Planejamento em milestones (`M0` a `M4`) |
 | [`AGENTS.md`](./AGENTS.md) | Manual operacional para uso com agentes de IA |
 
-## Como estudar e contribuir
+## 🛠️ Como estudar e contribuir
 
 Você pode clonar o repositório para ler os manifestos, executar os testes de integridade, corrigir ou expandir a documentação e adicionar integrações abertas de nuvem ou automação.
 
@@ -170,7 +170,7 @@ python -m venv .venv
 ```
 
 <details>
-<summary>Comandos para estudo offline com uma cópia local do arquivo OTA</summary>
+<summary>⚙️ Comandos para estudo offline com uma cópia local do arquivo OTA</summary>
 
 Coloque sua cópia local em `firmware/original/sapphire-24.29.03.signed` (ignorado pelo Git) e rode os comandos abaixo:
 
@@ -195,15 +195,15 @@ unsquashfs -d firmware/extracted/rootfs firmware/extracted/partitions/04_system.
 
 </details>
 
-## Roadmap
+## 🗺️ Roadmap
 
 | Fase | Status | Foco |
 |---|---|---|
-| M0: Estudo inicial e arquitetura | Concluído | Mapeamento do Roomba j7 (`24.29.3`), scripts de análise, documentação aberta e testes. |
-| M1: Auditoria dos algoritmos de navegação | Próximo | Análise de derrapagem, vSLAM, planejamento de cobertura e retorno à base. |
-| M2: Automação e nuvem | Planejado | Guias e módulos abertos para Home Assistant, nuvem e MQTT local (micro-missões, telemetria e alertas). |
-| M3: Simulação educativa | Planejado | Simulador aberto em Python para testar ideias de navegação e cobertura fora do robô físico. |
+| M0: Estudo inicial e arquitetura | ✅ Concluído | Mapeamento do Roomba j7 (`24.29.3`), scripts de análise, documentação aberta e testes. |
+| M1: Auditoria dos algoritmos de navegação | 🔜 Próximo | Análise de derrapagem, vSLAM, planejamento de cobertura e retorno à base. |
+| M2: Automação e nuvem | ⏳ Planejado | Guias e módulos abertos para Home Assistant, nuvem e MQTT local (micro-missões, telemetria e alertas). |
+| M3: Simulação educativa | ⏳ Planejado | Simulador aberto em Python para testar ideias de navegação e cobertura fora do robô físico. |
 
 <div align="center">
-  <sub>Projeto educativo sobre robótica doméstica · Licença <a href="./LICENSE">MIT</a></sub>
+  <sub>Projeto educativo sobre robótica doméstica · Licença <a href="./LICENSE">MIT</a> 🌿</sub>
 </div>
