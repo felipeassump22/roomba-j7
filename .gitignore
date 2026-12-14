@@ -1,0 +1,39 @@
+# Sapphire Project — .gitignore
+# CRITICAL: Keep proprietary firmware, extracted binaries, ML models, verbatim
+# firmware configs/IDLs, Ghidra DBs, and decompiled pseudocode OUT of public Git!
+
+# Proprietary firmware binaries & extracted images
+firmware/original/*.signed
+firmware/original/*.bin
+firmware/original/*.img
+firmware/original/*.tar.gz
+firmware/extracted/
+
+# Reverse engineering binary databases, raw symbol dumps & proprietary pseudocode
+reverse-engineering/ghidra/
+reverse-engineering/decompiled/
+reverse-engineering/symbols/*.txt
+reverse-engineering/analysis/*.txt
+reverse-engineering/analysis/rea_*.json
+reverse-engineering/analysis/kernel_config_rea.json
+
+# Local credentials / device secrets (if ever added for local MQTT)
+*.env
+.env*
+secrets/
+*credentials*.json
+
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+*.tmp
