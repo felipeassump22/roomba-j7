@@ -33,7 +33,7 @@ This repository brings together an open educational study of the iRobot Roomba j
 The documentation and scripts are for two audiences. Robotics students can explore a real system built on ROS 2, computer vision, and reinforcement learning. If you own a j7, you can use what you learn to build your own automations through the cloud, Home Assistant, or your local network without modifying the original hardware.
 
 > [!NOTE]
-> All original documentation and scripts are available under the MIT license, so anyone can clone the repository, adapt the material, and propose improvements. The repository contains no proprietary iRobot files. The [`.gitignore`](./.gitignore) excludes `.signed` firmware images, extracted binaries, AI models, and decompiled code. The project does not jailbreak the robot or install modified firmware on the physical device, and it leaves all factory safety and security mechanisms intact.
+> All original documentation and scripts are available under the MIT license, so anyone can clone the repository, adapt the material, and propose improvements. Textual reverse engineering artifacts (`reverse-engineering/analysis/`, `symbols/`, and `decompiled/`) are stored directly in Git, while large binary archives exceeding GitHub's 100 MB file limit (`.signed` firmware, extracted partitions, extracted rootfs, and Ghidra 12.2 databases) are attached to the [`sapphire-24.29.03-artifacts`](https://github.com/felipeassump22/roomba-j7/releases/tag/sapphire-24.29.03-artifacts) GitHub Release. The project does not jailbreak the robot or install modified firmware on the physical device, and it leaves all factory safety and security mechanisms intact.
 
 ## 🧩 How the Roomba j7 works
 
@@ -146,6 +146,7 @@ The iRobot support page lists version `24.29.6` as a fix for Error 352, but no `
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Complete technical architecture, data flow from sensors to actuators, and Mermaid diagrams |
 | [`RESEARCH.md`](./RESEARCH.md) | Analysis of 8 open-source projects in the ecosystem, SPDX licenses, and j7 compatibility |
 | [`research/`](./research/navigation/README.md) | Notes by topic: [Navigation](./research/navigation/README.md), [vSLAM](./research/slam/README.md), [Mapping](./research/mapping/README.md), [Planning](./research/path-planning/README.md), and [Computer Vision](./research/computer-vision/README.md) |
+| [`reverse-engineering/`](./reverse-engineering/README.md) | Complete reverse engineering archive: REA analysis JSONs, ROS 2 `brewst` interfaces, ML configs, demangled symbol dumps, Ghidra decompiled C outputs, and links to the [GitHub Release binary archives](https://github.com/felipeassump22/roomba-j7/releases/tag/sapphire-24.29.03-artifacts) |
 | [`audits/`](./audits/AUDIT_METHODOLOGY.md) | [AI-assisted audit methodology](./audits/AUDIT_METHODOLOGY.md) and [Navigation Audit #1 Plan](./audits/FIRST_NAVIGATION_AUDIT_PLAN.md) |
 | [`tools/`](./tools/extraction/extract_otps.py) | Scripts for OTA analysis (`extract_otps.py`), SquashFS inventory (`inventory_squashfs.py`), and headless decompilation with caching (`decompile_incremental.py`) |
 | [`docs/ENVIRONMENT_INVENTORY.md`](./docs/ENVIRONMENT_INVENTORY.md) | Inventory of validated tools (Windows, WSL2 Ubuntu 24.04, Ghidra 12.2, and REA) |

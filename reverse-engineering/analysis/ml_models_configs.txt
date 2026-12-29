@@ -1,0 +1,902 @@
+=== ML MODEL CONFIGS (labels, inputs, runtimes) ===
+>>> /opt/irobot/cleantrack/models/clutter/variant-1/inference-config.json
+{
+  "inference_engine_version": {
+    "major_version": 3,
+    "minor_version": 0
+  },
+  "description": "small_cnn_bg_changed_k100000_F_30_epochs",
+  "engine_type": "ENGINE_GENERIC",
+  "generic_engine_config": {
+    "input_processor_pipeline": {
+      "input_processors": [
+        {
+          "input_processor_type": "INPUT_PROCESSOR_TRANSPOSER_NHWC"
+        }
+      ]
+    },
+    "model_driver_config": [
+      {
+        "ml_framework": "ML_FRAMEWORK_TFLITE",
+        "inference_type": "INFERENCE_TYPE_IMAGE",
+        "accelerator_type": "CPU",
+        "model_file": "inference-model.tflite",
+        "model_file_target_md5_sum": "c9f64a7b584f580168f4b28461813b2c",
+        "model_signature": {
+          "image_input_tensor_name": "conv2d_1_input",
+          "image_input_tensor_shape": "1,21,21,1",
+          "output_classification_tensor_name": "dense_2/Softmax",
+          "output_tensor_names": "dense_2/Softmax",
+          "legacy_classification_head_type": "CLUTTER_CLASSIFIER"
+        },
+        "threadpool_size": 1,
+        "fixed_input_size": true
+      }
+    ],
+    "result_processor_pipeline": {
+      "result_processors": [
+        {
+          "result_processor_type": "RESULT_SORT_CROP_THRESHOLD",
+          "sort_crop_threshold_config": {
+            "domain": "DOMAIN_CLASSIFICATIONS",
+            "max_num_items": 1,
+            "min_num_items": 1,
+            "min_score_threshold": 0.01
+          }
+        },
+        {
+          "labeler_config": {
+            "domain": "DOMAIN_CLASSIFICATIONS",
+            "head_type": "CLUTTER_CLASSIFIER",
+            "label_set": {
+              "labels": [
+                {
+                  "label_id": 0,
+                  "label_string": "clutter",
+                  "suppress": false,
+                  "umf_visible": false
+                },
+                {
+                  "label_id": 1,
+                  "label_string": "no-clutter",
+                  "suppress": false,
+                  "umf_visible": false
+                }
+              ],
+              "taxonomy_name": "irobot_clutter_v2"
+            }
+          },
+          "result_processor_type": "RESULT_LABELER"
+        }
+      ]
+    }
+  },
+  "output_properties": {
+    "produces_bboxes": false,
+    "produces_image_classes": true
+  },
+  "service_name": "small_cnn_bg_changed_k100000_F_30_epochs"
+}
+
+>>> /opt/irobot/cleantrack/models/door-locator/door-locator-runtime-params.json
+{
+    "version": "0.3",
+    "m_should_refine_line_data": false,
+    "m_should_cluster_line_data": true,
+    "m_min_bounding_box_width": 30.0,
+    "m_min_bounding_box_height": 30.0,
+    "RegionRecognizerParams": {
+        "m_view_cosine_yaw_thres": 0.7071067690849304
+    },
+    "LineDetectorTuningParams": {
+        "EDParams": {
+            "param_free_mode": false,
+            "image_processing_params": {
+                "sigma": 1.0,
+                "kernel_size": 5
+            },
+            "gradient_computation_params": {
+                "gradient_operator": 0,
+                "gradient_threshold_value": 25,
+                "sum_flag": true
+            },
+            "edge_detection_params": {
+                "anchor_threshold_value": 8,
+                "min_path_length": 10,
+                "scan_interval": 2
+            },
+            "line_extraction_params": {
+                "enable_nfa_validation": true,
+                "min_line_length": 50,
+                "max_distance_between_two_lines": 10,
+                "line_fit_error_threshold": 1.4,
+                "max_error_threshold": 1.3
+            }
+        },
+        "m_vertical_vp_thres_px": 30.0,
+        "m_line_angle_cosine_threshold": 0.5,
+        "m_min_bounding_box_width": 30.0,
+        "m_min_bounding_box_height": 30.0
+    },
+    "LineRefinementParams": {
+        "m_max_iterations": 100,
+        "m_max_skip_multiplier": 5,
+        "m_refine_with_all_inlers": false,
+        "m_enable_early_exit": true,
+        "m_ransac_confidence": 0.99,
+        "m_residual_thres": 0.1,
+        "m_plane_fitting_thres": 0.05,
+        "m_inlier_ratio_after_plane_fit": 0.7
+    },
+    "LineReconstructorParams": {
+        "m_pixel_reprojection_error_threshold": 10.0,
+        "m_tracked_line_threshold_ratio": 0.4,
+        "m_line_length_lower_bound": 0.25,
+        "m_line_length_upper_bound": 2.5,
+        "m_min_line_depth": 1.0,
+        "m_max_line_depth": 10.0,
+        "m_use_all_frames": true
+    },
+    "Line3DClusteringParams": {
+        "m_pixel_reprojection_error_thres": 6.0,
+        "m_min_cluster_match_fraction": 0.4,
+        "m_line_dir_similarity_thres_rad": 0.1745
+    }
+}
+
+>>> /opt/irobot/cleantrack/models/high-center/h_x_shaped/inference-config.json
+{
+  "inference_engine_version": {
+    "major_version": 3,
+    "minor_version": 0
+  },
+  "description": "executing MuJoCo trained model on the robot. model predicts value in range [-1, 1]",
+  "engine_type": "ENGINE_RL",
+  "output_properties": {},
+  "service_name": "high-center",
+  "generic_engine_config": {
+    "model_driver_config": [
+      {
+        "ml_framework": "ML_FRAMEWORK_TFLITE",
+        "inference_type": "INFERENCE_TYPE_IMAGE",
+        "accelerator_type": "CPU",
+        "model_file": "inference-model.tflite",
+        "model_signature": {
+          "image_input_tensor_name": "serving_default_observation:0",
+          "image_input_tensor_shape": "1,35",
+          "output_classification_tensor_name": "StatefulPartitionedCall:0",
+          "output_tensor_names": "StatefulPartitionedCall:0",
+          "legacy_classification_head_type": "RL_ACTION_CLASSIFIER"
+        },
+        "model_file_target_md5_sum": "fd0e1087677791b2b68e5a845f8227d1",
+        "threadpool_size": 1,
+        "fixed_input_size": true
+      }
+    ],
+    "input_processor_pipeline": {
+      "input_processors": [
+        {
+          "input_processor_type": "INPUT_PROCESSOR_FEATURE_SELECTOR",
+          "rl_config": {
+            "compute_delta": false,
+            "rotate": false,
+            "sim2real": true,
+            "feature_frames": {
+              "feature_frames": [
+                {
+                  "feature": "wheel_drop.mask",
+                  "frames": 5,
+                  "encoding": {
+                    "encoding_len": 4,
+                    "encoding_type": "BUCKET"
+                  }
+                },
+                {
+                  "feature": "deadreckoning_pose.pitch",
+                  "frames": 5
+                },
+                {
+                  "feature": "deadreckoning_pose.roll",
+                  "frames": 5
+                },
+                {
+                  "feature": "bump.mask",
+                  "frames": 5
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "result_processor_pipeline": {
+      "result_processors": [
+        {
+          "result_processor_type": "RESULT_CONTINUOUS_ACTION",
+          "action_config": {
+            "type": "ACTION_OUTPUT_CONTINUOUS",
+            "action_dim": 2,
+            "num_output_categories": 1,
+            "action_category_configs": {
+              "action_categories": [
+                {
+                  "action_configs": [
+                    {
+                      "action": "ACTION_LEFT_WHEEL_VEL",
+                      "mean_idx": 0,
+                      "stddev_idx": 0,
+
+>>> /opt/irobot/cleantrack/models/high-center/l2_w_bump_n_wd/inference-config.json
+{
+  "inference_engine_version": {
+    "major_version": 3,
+    "minor_version": 0
+  },
+  "description": "executing MuJoCo trained model on the robot. model predicts value in range [-1, 1]",
+  "engine_type": "ENGINE_RL",
+  "output_properties": {},
+  "service_name": "high-center",
+  "generic_engine_config": {
+    "model_driver_config": [
+      {
+        "ml_framework": "ML_FRAMEWORK_TFLITE",
+        "inference_type": "INFERENCE_TYPE_IMAGE",
+        "accelerator_type": "CPU",
+        "model_file": "inference-model.tflite",
+        "model_signature": {
+          "image_input_tensor_name": "input_5",
+          "image_input_tensor_shape": "1,35",
+          "output_classification_tensor_name": "Identity",
+          "output_tensor_names": "Identity",
+          "legacy_classification_head_type": "RL_ACTION_CLASSIFIER"
+        },
+        "model_file_target_md5_sum": "70a07322ca794c0be131e6888b4bd5d6",
+        "threadpool_size": 1,
+        "fixed_input_size": true
+      }
+    ],
+    "input_processor_pipeline": {
+      "input_processors": [
+        {
+          "input_processor_type": "INPUT_PROCESSOR_FEATURE_SELECTOR",
+          "rl_config": {
+            "compute_delta": false,
+            "rotate": false,
+            "sim2real": true,
+            "feature_frames": {
+              "feature_frames": [
+                {
+                  "feature": "wheel_drop.mask",
+                  "frames": 5,
+                  "encoding": {
+                    "encoding_len": 4,
+                    "encoding_type": "BUCKET"
+                  }
+                },
+                {
+                  "feature": "deadreckoning_pose.pitch",
+                  "frames": 5
+                },
+                {
+                  "feature": "deadreckoning_pose.roll",
+                  "frames": 5
+                },
+                {
+                  "feature": "bump.mask",
+                  "frames": 5
+                }
+              ]
+            },
+            "preprocessing_options": {
+            	"normalize_pitch_roll_val": 12.0,
+            	"reverse_sf_order": true
+            }
+          }
+        }
+      ]
+    },
+    "result_processor_pipeline": {
+      "result_processors": [
+        {
+          "result_processor_type": "RESULT_CONTINUOUS_ACTION",
+          "action_config": {
+            "type": "ACTION_OUTPUT_CONTINUOUS",
+            "action_dim": 2,
+            "num_output_categories": 1,
+            "action_category_configs": {
+              "action_categories": [
+                {
+                  "action_configs": [
+
+>>> /opt/irobot/cleantrack/models/high-center/model-directory.json
+{
+	"RLWDR_models" : [
+						{"model_id": 1, "model_name": "default"},
+						{"model_id": 5, "model_name":"sim2real"}, 
+						{"model_id":6, "model_name":"l2_w_bump_n_wd"},
+						{"model_id":7, "model_name":"h_x_shaped"},
+						{"model_id": 99, "model_name":"random"},
+						 {"model_id":100, "model_name":"training"}
+					]
+}
+>>> /opt/irobot/cleantrack/models/high-center/sim2real/inference-config.json
+{
+  "inference_engine_version": {
+    "major_version": 3,
+    "minor_version": 0
+  },
+  "description": "executing MuJoCo trained model on the robot. model predicts value in range [-1, 1]",
+  "engine_type": "ENGINE_RL",
+  "output_properties": {},
+  "service_name": "high-center",
+  "generic_engine_config": {
+    "model_driver_config": [
+      {
+        "ml_framework": "ML_FRAMEWORK_TFLITE",
+        "inference_type": "INFERENCE_TYPE_IMAGE",
+        "accelerator_type": "CPU",
+        "model_file": "inference-model.tflite",
+        "model_signature": {
+          "image_input_tensor_name": "input_5",
+          "image_input_tensor_shape": "1,35",
+          "output_classification_tensor_name": "Identity",
+          "output_tensor_names": "Identity",
+          "legacy_classification_head_type": "RL_ACTION_CLASSIFIER"
+        },
+        "model_file_target_md5_sum": "469b6ddecfa433a38a2f79da2b03959b",
+        "threadpool_size": 1,
+        "fixed_input_size": true
+      }
+    ],
+    "input_processor_pipeline": {
+      "input_processors": [
+        {
+          "input_processor_type": "INPUT_PROCESSOR_FEATURE_SELECTOR",
+          "rl_config": {
+            "compute_delta": false,
+            "rotate": false,
+            "sim2real": true,
+            "feature_frames": {
+              "feature_frames": [
+                {"feature": "wheel_drop.mask", "frames": 5 , "encoding": {"encoding_len":4, "encoding_type":"BUCKET"}},
+                { "feature": "deadreckoning_pose.pitch", "frames": 5},
+                { "feature": "deadreckoning_pose.roll", "frames": 5},
+                {"feature": "bump.mask", "frames": 5}
+              ]
+            },
+            "preprocessing_options": {
+            	"normalize_pitch_roll_val": 12.0,
+            	"reverse_sf_order": true
+            }
+          }
+        }
+      ]
+    },
+    "result_processor_pipeline": {
+      "result_processors": [
+        {
+          "result_processor_type": "RESULT_CONTINUOUS_ACTION",
+          "action_config": {
+            "type": "ACTION_OUTPUT_CONTINUOUS",
+            "action_dim": 2,
+            "num_output_categories": 1,
+            "action_category_configs": {
+              "action_categories": [
+                {
+                  "action_configs": [
+                    {
+                      "action": "ACTION_LEFT_WHEEL_VEL",
+                      "mean_idx": 0,
+                      "stddev_idx": 0,
+                      "min_val": -300,
+                      "max_val": 300,
+                      "shift": 0.0,
+                      "scale": 300.0,
+                      "unit": "MMPS"
+                    },
+                    {
+                      "action": "ACTION_RIGHT_WHEEL_VEL",
+                      "mean_idx": 1,
+                      "stddev_idx": 0,
+                      "min_val": -300,
+                      "max_val": 300,
+
+>>> /opt/irobot/cleantrack/models/high-center/variant-1/inference-config.json
+{
+  "inference_engine_version": {
+    "major_version": 3,
+    "minor_version": 0
+  },
+  "description": "sac continuous action with logic to move the grounded wheel with a budget",
+  "engine_type": "ENGINE_RL",
+  "output_properties": {},
+  "service_name": "high-center",
+  "generic_engine_config": {
+    "model_driver_config": [
+      {
+        "ml_framework": "ML_FRAMEWORK_TFLITE",
+        "inference_type": "INFERENCE_TYPE_IMAGE",
+        "accelerator_type": "CPU",
+        "model_file": "inference-model.tflite",
+        "model_signature": {
+          "image_input_tensor_name": "default_policy/observation",
+          "image_input_tensor_shape": "1,5",
+          "output_classification_tensor_name": "default_policy/split",
+          "output_tensor_names": "default_policy/split",
+          "legacy_classification_head_type": "RL_ACTION_CLASSIFIER"
+        },
+        "model_file_target_md5_sum": "dd3c648f2e82622309c4b5977ad9a32b",
+        "threadpool_size": 1,
+        "fixed_input_size": true
+      }
+    ],
+    "input_processor_pipeline": {
+      "input_processors": [
+        {
+          "input_processor_type": "INPUT_PROCESSOR_FEATURE_SELECTOR",
+          "rl_config": {
+            "compute_delta": false,
+            "num_frames": 5,
+            "features": [
+              "wheel_drop.mask"
+            ]
+          }
+        }
+      ]
+    },
+    "result_processor_pipeline": {
+      "result_processors": [
+        {
+          "result_processor_type": "RESULT_CONTINUOUS_SAC_WITH_EXPLORATION_ACTION",
+          "action_config": {
+            "type": "ACTION_OUTPUT_CONTINUOUS",
+            "action_dim": 2,
+            "num_output_categories": 1,
+            "action_category_configs": {
+              "action_categories": [
+                {
+                  "action_configs": [
+                    {
+                      "action": "ACTION_LEFT_WHEEL_VEL",
+                      "mean_idx": 0,
+                      "stddev_idx": 0,
+                      "min_val": -300,
+                      "max_val": 300,
+                      "shift": 0.0,
+                      "scale": 500.0,
+                      "unit": "MMPS"
+                    },
+                    {
+                      "action": "ACTION_RIGHT_WHEEL_VEL",
+                      "mean_idx": 1,
+                      "stddev_idx": 0,
+                      "min_val": -300,
+                      "max_val": 300,
+                      "shift": 0.0,
+                      "scale": 500.0,
+                      "unit": "MMPS"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+
+>>> /opt/irobot/cleantrack/models/optical-avoidance/variant-1/inference-config.json
+{
+  "description": "ODOA model for qcs40x, yolox 640x480, trained in pytorch, converted and quantized with SNPE, with Sight Touch Classifier attached",
+  "inference_engine_version": {
+    "major_version": 3,
+    "minor_version": 0
+  },
+  "dltp_training_job_hash": "",
+  "dltp_training_job_project": "",
+  "engine_type": "ENGINE_GENERIC",
+  "generic_engine_config": {
+    "input_processor_pipeline": {
+      "input_processors": [
+        {}
+      ]
+    },
+    "model_driver_config": [
+    {
+      "ml_framework": "ML_FRAMEWORK_SNPE",
+      "inference_type": "INFERENCE_TYPE_IMAGE",
+      "accelerator_type": "DSP",
+      "model_file": "inference-model.dlc",
+      "model_file_target_md5_sum": "fcb08058324e4bce73a3728185dbda19",
+      "model_signature": {
+        "image_input_tensor_name": "x.1",
+        "image_input_tensor_shape": "1,480,640,3",
+        "output_tensor_names": "671,686,701,712,713:F,714,715:F,716,717:F,726,score,score.3,score.7,objness,objness.3,objness.7",
+        "legacy_classification_head_type": "ST_CLASSIFIER",
+        "output_classification_tensor_name": "726",
+        "output_yolox_processor": [
+          {
+            "head_type": "ODOA_BBOX",
+            "yolox_input_tensor_shape": "1,480,640,3",
+            "yolox_heads":[
+              {
+                "cls_scores_tensor_name": "score",
+                "bbox_preds_tensor_name": "671",
+                "objectnesses_tensor_name": "objness",
+                "box_threshold": 0.05,
+                "stride": 8
+              },
+              {
+                "cls_scores_tensor_name": "score.3",
+                "bbox_preds_tensor_name": "686",
+                "objectnesses_tensor_name": "objness.3",
+                "box_threshold": 0.05,
+                "stride": 16
+              },
+              {
+                "cls_scores_tensor_name": "score.7",
+                "bbox_preds_tensor_name": "701",
+                "objectnesses_tensor_name": "objness.7",
+                "box_threshold": 0.05,
+                "stride": 32
+              }
+            ]
+          }
+        ]
+      },
+      "threadpool_size": 1
+    },
+    {
+      "ml_framework": "ML_FRAMEWORK_PYTORCH",
+      "inference_type": "INFERENCE_TYPE_IMAGE",
+      "accelerator_type": "CPU",
+      "model_file": "inference-model.pt",
+      "model_file_target_md5_sum": "0736916ca1f0e2185e5f3e01084d797e",
+      "model_signature": {
+        "image_input_tensor_name": "data",
+        "image_input_tensor_shape": "1,480,640,3",
+        "output_tensor_names": "ODOA_cls_8,ODOA_cls_16,ODOA_cls_32,ODOA_bbox_8,ODOA_bbox_16,ODOA_bbox_32,ODOA_obj_8,ODOA_obj_16,ODOA_obj_32,ST_cls",
+        "legacy_classification_head_type": "ST_CLASSIFIER",
+        "output_classification_tensor_name": "ST_cls",
+        "output_yolox_processor": [
+          {
+            "head_type": "ODOA_BBOX",
+            "yolox_input_tensor_shape": "1,480,640,3",
+            "yolox_heads":[
+              {
+                "cls_scores_tensor_name": "ODOA_cls_8",
+                "bbox_preds_tensor_name": "ODOA_bbox_8",
+
+>>> /opt/irobot/cleantrack/models/scene/irobot_objects_prod_vsu_v1/inference-config.json
+{
+  "inference_engine_version": {
+    "major_version": 3,
+    "minor_version": 0
+  },
+  "description": "2021-04-12-ssd_mobilenet_v3--c23b4d873cdbcffe409f79ea58a07a3b",
+  "dltp_training_job_hash": "c23b4d873cdbcffe409f79ea58a07a3b",
+  "dltp_training_job_project": "ssd_mobilenet_v3",
+  "engine_type": "ENGINE_GENERIC",
+  "generic_engine_config": {
+    "input_processor_pipeline": {
+      "input_processors": [
+        {
+          "input_processor_type": "INPUT_PROCESSOR_TRANSPOSER_NHWC"
+        }
+      ]
+    },
+    "model_driver_config": [
+      {
+        "ml_framework": "ML_FRAMEWORK_TFLITE",
+        "inference_type": "INFERENCE_TYPE_IMAGE",
+        "accelerator_type": "CPU",
+        "model_file": "inference-model.tflite",
+        "model_file_target_md5_sum": "6e17f0757a6686c1d530e2f7aeea90dc",
+        "model_signature": {
+          "image_input_tensor_name": "image_tensor_float",
+          "image_input_tensor_shape": "1,480,640,3",
+          "output_classification_tensor_name": "Postprocessor/convert_scores_1",
+          "output_detection_boxes_tensor_name": "detection_boxes",
+          "output_detection_classes_tensor_name": "detection_classes",
+          "output_detection_scores_tensor_name": "detection_scores",
+          "output_image_score_tensor_name": "img_score_calibrated",
+          "output_num_detections_tensor_name": "num_detections",
+          "output_tensor_names": "Postprocessor/convert_scores_1,detection_boxes,detection_classes,detection_scores,img_score_calibrated,num_detections",
+          "legacy_classification_head_type": "VSU_CLASSIFIER",
+          "legacy_detection_head_type": "VSU_BBOX"
+        },
+        "threadpool_size": 1
+      }
+    ],
+    "result_processor_pipeline": {
+      "result_processors": [
+        {
+          "result_processor_type": "RESULT_SORT_CROP_THRESHOLD",
+          "sort_crop_threshold_config": {
+            "domain": "DOMAIN_DETECTIONS",
+            "max_num_items": 50,
+            "min_num_items": 0,
+            "min_score_threshold": 0.4
+          }
+        },
+        {
+          "labeler_config": {
+            "domain": "DOMAIN_DETECTIONS",
+            "head_type": "VSU_BBOX",
+            "label_set": {
+              "labels": [
+                {
+                  "label_id": 0,
+                  "label_string": "unknown",
+                  "suppress": false,
+                  "umf_visible": false
+                },
+                {
+                  "label_id": 1,
+                  "label_string": "cabinet/kitchen",
+                  "suppress": false,
+                  "umf_visible": false
+                },
+                {
+                  "label_id": 2,
+                  "label_string": "shower-curtain",
+                  "suppress": false,
+                  "umf_visible": false
+                },
+                {
+                  "label_id": 3,
+                  "label_string": "picture",
+                  "suppress": false,
+                  "umf_visible": false
+
+>>> /opt/irobot/cleantrack/models/scene/irobot_objects_prod_vsu_v1/projector-config.json
+{
+  "object_projector_config": {
+    "use_v1_projector": false,
+    "taxonomy_name": "irobot_objects_v4_umf_v1",
+    "relevant_label_list": [
+               "bed",
+               "cabinet/kitchen",
+               "chair/dining",
+               "chair/living",
+               "chair/office",
+               "chair/other",
+               "dishwasher",
+               "microwave",
+               "oven",
+               "refrigerator/regular",
+               "refrigerator/wine",
+               "sofa",
+               "table/coffee",
+               "table/dining",
+               "table/other",
+               "table/sidetable",
+               "table/tv",
+               "toilet",
+               "washing_machine_or_dryer"
+    ],
+    "generic_raw_detector_threshold": 0.1,
+    "nms_threshold": 0.1,
+    "nms_use_score": false,
+    "estimate_bbox_local_dist_from_keypoints": true,
+
+    "per_class_config_map": {
+      "table/dining": "table/dining",
+      "chair/dining": "table/dining"
+    },
+
+    "class_group_labels": [],
+
+    "probability_map_threshold": 0.2,
+
+    "default_box_generator_config": {
+      "likelihood_threshold_default": 0.25,
+      "mean_shift_config": {
+        "bandwidth": 1.0,
+        "max_iterations": 30,
+        "convergence_threshold": 1e-3,
+        "cluster_tolerance": 1e-2
+      },
+      "min_point_count_after_clustering": 4,
+      "min_total_likelihood_after_clustering": 1.0
+    },
+
+    "default_likelihood_mapper_config": {
+      "visibility_threshold": 3.0,
+      "positive_factor" : 0.75,
+      "negative_factor": -1.0,
+      "min_observations": 4.0,
+      "force_mean": -5.0,
+      "force_std": 3.5
+    },
+
+    "default_occlusion_model_config": {
+      "free_log_occlusion": 0.075,
+      "unknown_log_occlusion": 0.3,
+      "occupied_log_occlusion": 0.6
+    },
+    
+    "per_class_configs": {
+      "table/dining": {
+        "raw_detector_threshold": 0.2,
+        "probability_map_threshold": 0.1,
+        "box_generator_config": {
+          "likelihood_threshold_default": 0.25,
+          "mean_shift_config": {
+            "bandwidth": 10.0,
+            "max_iterations": 30,
+            "convergence_threshold": 1e-3,
+            "cluster_tolerance": 1e-2
+          },
+          "align_bounding_box": true
+        },
+
+>>> /opt/irobot/cleantrack/models/threshold-traverse/TT-D80-RXY-CXY/inference-config.json
+{
+    "inference_engine_version": {
+        "major_version": 3,
+        "minor_version": 0
+    },
+    "description": "RL threshold traversal model. Predicts value in range [-1, 1]",
+    "engine_type": "ENGINE_RL",
+    "output_properties": {},
+    "service_name": "rl-threshold-traversal",
+    "generic_engine_config": {
+        "model_driver_config": [
+          {
+              "ml_framework": "ML_FRAMEWORK_TFLITE",
+              "inference_type": "INFERENCE_TYPE_IMAGE",
+              "accelerator_type": "CPU",
+              "model_file": "inference-model.tflite",
+              "model_signature": {
+                  "image_input_tensor_name": "serving_default_observation:0",
+                  "image_input_tensor_shape": "1,45",
+                  "output_classification_tensor_name": "StatefulPartitionedCall:0",
+                  "output_tensor_names": "StatefulPartitionedCall:0",
+                  "legacy_classification_head_type": "RL_ACTION_CLASSIFIER"
+              },
+              "model_file_target_md5_sum": "75de34ad3cab0649a9ec2d1ab7384a6a",
+              "threadpool_size": 1,
+              "fixed_input_size": true
+          }
+        ],
+        "input_processor_pipeline": {
+            "input_processors": [
+                {
+                    "input_processor_type": "INPUT_PROCESSOR_FEATURE_SELECTOR",
+                    "rl_config": {
+                        "compute_delta": false,
+                        "rotate": false,
+                        "sim2real": true,
+                        "feature_frames": {
+                            "feature_frames": [
+                                {
+                                    "feature": "deadreckoning_pose.x",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.y",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.pitch",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.roll",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.yaw",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_measured[1]",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_measured[0]",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_commanded[1]",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_commanded[0]",
+                                    "frames": 5
+                                }
+                            ]
+                        },
+                        "preprocessing_options": {
+                            "normalize_vels": true,
+                            "reverse_sf_order": true
+                        }
+
+>>> /opt/irobot/cleantrack/models/threshold-traverse/TT-D80/inference-config.json
+{
+    "inference_engine_version": {
+        "major_version": 3,
+        "minor_version": 0
+    },
+    "description": "RL threshold traversal model. Predicts value in range [-1, 1]",
+    "engine_type": "ENGINE_RL",
+    "output_properties": {},
+    "service_name": "rl-threshold-traversal",
+    "generic_engine_config": {
+        "model_driver_config": [
+          {
+              "ml_framework": "ML_FRAMEWORK_TFLITE",
+              "inference_type": "INFERENCE_TYPE_IMAGE",
+              "accelerator_type": "CPU",
+              "model_file": "inference-model.tflite",
+              "model_signature": {
+                  "image_input_tensor_name": "serving_default_observation:0",
+                  "image_input_tensor_shape": "1,45",
+                  "output_classification_tensor_name": "StatefulPartitionedCall:0",
+                  "output_tensor_names": "StatefulPartitionedCall:0",
+                  "legacy_classification_head_type": "RL_ACTION_CLASSIFIER"
+              },
+              "model_file_target_md5_sum": "bdb59cfe6028a690117f3994502759eb",
+              "threadpool_size": 1,
+              "fixed_input_size": true
+          }
+        ],
+        "input_processor_pipeline": {
+            "input_processors": [
+                {
+                    "input_processor_type": "INPUT_PROCESSOR_FEATURE_SELECTOR",
+                    "rl_config": {
+                        "compute_delta": false,
+                        "rotate": false,
+                        "sim2real": true,
+                        "feature_frames": {
+                            "feature_frames": [
+                                {
+                                    "feature": "deadreckoning_pose.x",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.y",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.pitch",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.roll",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "deadreckoning_pose.yaw",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_measured[1]",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_measured[0]",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_commanded[1]",
+                                    "frames": 5
+                                },
+                                {
+                                    "feature": "wheel_vels_commanded[0]",
+                                    "frames": 5
+                                }
+                            ]
+                        },
+                        "preprocessing_options": {
+                            "normalize_vels": true,
+                            "reverse_sf_order": true
+                        }
+
+>>> /opt/irobot/cleantrack/models/threshold-traverse/model-directory.json
+{
+	"RLTT_models" : [
+						{"model_id": 1, "model_name": "TT-D80"},
+						{"model_id": 2, "model_name": "TT-D80-RXY-CXY"}
+					]
+}

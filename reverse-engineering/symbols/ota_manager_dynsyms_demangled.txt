@@ -1,0 +1,2 @@
+0000000000009af8 T log_format
+00000000000098d8 T log_set_level_using_str

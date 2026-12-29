@@ -1,0 +1,1390 @@
+{
+  "binary": "firmware/extracted/rootfs/opt/irobot/cleantrack/lib/libmobility-plugins.so",
+  "binary_name": "libmobility-plugins.so",
+  "binary_sha256": "20037c3bc71ac2aa0ea3a0d48f7eeb7fe7c89f78ceebf0cbed71f0457850ff40",
+  "filter": "SlipPlugin|WheelsPlugin|SafetyPlugin|ImuPlugin|MousePlugin|CliffPlugin|BumperPlugin|StallPlugin|WheelDropPlugin",
+  "generated_utc": "2026-12-14T13:44:43.376668+00:00",
+  "elapsed_seconds": 193.0,
+  "decompiled_count": 65,
+  "modules": [
+    "BumperPlugin",
+    "CliffPlugin",
+    "ImuPlugin",
+    "MousePlugin",
+    "SafetyPlugin",
+    "SlipPlugin",
+    "StallPlugin",
+    "WheelDropPlugin",
+    "WheelsPlugin",
+    "class_loader_impl"
+  ],
+  "files": [
+    "reverse-engineering/decompiled/libmobility-plugins.so/BumperPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/CliffPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/ImuPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/MousePlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/SafetyPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/SlipPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/StallPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/WheelDropPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/WheelsPlugin.c",
+    "reverse-engineering/decompiled/libmobility-plugins.so/class_loader_impl.c"
+  ],
+  "functions": [
+    {
+      "name": "WheelsPlugin::init",
+      "namespace": "WheelsPlugin",
+      "module": "WheelsPlugin",
+      "entry_va": "0x005ea9f0",
+      "size_bytes": 7528,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 25,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__cxa_allocate_exception",
+        "<EXTERNAL>::__cxa_throw",
+        "<EXTERNAL>::__dynamic_cast",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::rcl_service_get_default_options",
+        "<EXTERNAL>::rclcpp::QoS::get_rmw_qos_profile",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::QosOverridingOptions::get_policy_kinds",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "<EXTERNAL>::rclcpp::ServicesQoS::ServicesQoS",
+        "<EXTERNAL>::std::__cxx11::string::_M_dispose",
+        "<EXTERNAL>::std::invalid_argument::invalid_argument",
+        "<EXTERNAL>::std::runtime_error::runtime_error",
+        "FUN_004b5600",
+        "FUN_004b75a0",
+        "FUN_004b8c00",
+        "FUN_004ba770",
+        "FUN_004ba820",
+        "FUN_004ba890",
+        "FUN_004bae40",
+        "FUN_004c7a10",
+        "FUN_004c8a30",
+        "FUN_004ce8f0",
+        "FUN_004d0290"
+      ]
+    },
+    {
+      "name": "ImuPlugin::init",
+      "namespace": "ImuPlugin",
+      "module": "ImuPlugin",
+      "entry_va": "0x005737e0",
+      "size_bytes": 7312,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 25,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__cxa_allocate_exception",
+        "<EXTERNAL>::__cxa_throw",
+        "<EXTERNAL>::__dynamic_cast",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::rcl_service_get_default_options",
+        "<EXTERNAL>::rclcpp::ParameterValue::ParameterValue",
+        "<EXTERNAL>::rclcpp::QoS::get_rmw_qos_profile",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::QosOverridingOptions::get_policy_kinds",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "<EXTERNAL>::rclcpp::ServicesQoS::ServicesQoS",
+        "<EXTERNAL>::std::__cxx11::string::_M_append",
+        "<EXTERNAL>::std::__cxx11::string::_M_dispose",
+        "<EXTERNAL>::std::__cxx11::string::_M_replace",
+        "<EXTERNAL>::std::__throw_length_error",
+        "<EXTERNAL>::std::invalid_argument::invalid_argument",
+        "<EXTERNAL>::std::runtime_error::runtime_error",
+        "FUN_004b0540",
+        "FUN_004b6030",
+        "FUN_004b75a0",
+        "FUN_004b8270",
+        "FUN_004ba770",
+        "FUN_004ba820",
+        "FUN_004ba890"
+      ]
+    },
+    {
+      "name": "SafetyPlugin::incoming_safety_status",
+      "namespace": "SafetyPlugin",
+      "module": "SafetyPlugin",
+      "entry_va": "0x007717a0",
+      "size_bytes": 3028,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 25,
+      "callers": [
+        "SafetyPlugin::incoming_safety_status"
+      ],
+      "callees": [
+        "<EXTERNAL>::get_microseconds",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::rclcpp::Clock::get_clock_type",
+        "<EXTERNAL>::rclcpp::Clock::now",
+        "<EXTERNAL>::rclcpp::Duration::Duration",
+        "<EXTERNAL>::rclcpp::Duration::nanoseconds",
+        "<EXTERNAL>::rclcpp::PublisherBase::get_subscription_count",
+        "<EXTERNAL>::rclcpp::Time::Time",
+        "<EXTERNAL>::rclcpp::Time::nanoseconds",
+        "<EXTERNAL>::rclcpp::Time::operator-",
+        "<EXTERNAL>::rclcpp::Time::operator.cast.to.Time_",
+        "<EXTERNAL>::rclcpp::Time::operator=",
+        "<EXTERNAL>::rclcpp::Time::~Time",
+        "<EXTERNAL>::std::__throw_bad_alloc",
+        "<EXTERNAL>::std::__throw_length_error",
+        "FUN_004ba770",
+        "FUN_00762e40",
+        "FUN_00763090",
+        "FUN_00763ad0",
+        "FUN_0076a220",
+        "FUN_007f4fb0",
+        "std::vector<brewst::msg::SafetyActuatorStatus_<std::allocator<void>>,std::allocator<brewst::msg::SafetyActuatorStatus_<std::allocator<void>>>>::_M_realloc_insert<brewst::msg::SafetyActuatorStatus_<std::allocator<void>>const&>",
+        "std::vector<brewst::msg::SafetySensorFlag_<std::allocator<void>>,std::allocator<brewst::msg::SafetySensorFlag_<std::allocator<void>>>>::_M_realloc_insert<brewst::msg::SafetySensorFlag_<std::allocator<void>>const&>",
+        "std::vector<float,std::allocator<float>>::_M_realloc_insert<float>"
+      ]
+    },
+    {
+      "name": "MousePlugin::init",
+      "namespace": "MousePlugin",
+      "module": "MousePlugin",
+      "entry_va": "0x00584a40",
+      "size_bytes": 1724,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 15,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::rclcpp::ParameterValue::ParameterValue",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "<EXTERNAL>::std::__cxx11::string::_M_replace",
+        "<EXTERNAL>::std::__throw_length_error",
+        "FUN_004b8270",
+        "FUN_004ba770",
+        "FUN_004ba890",
+        "FUN_00581710",
+        "FUN_007f4fb0",
+        "declare_parameter_if_not_declared",
+        "rclcpp::detail::create_publisher<brewst::msg::MouseRaw_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::MouseRaw_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>",
+        "std::vector<std::shared_ptr<rclcpp::node_interfaces::OnSetParametersCallbackHandle>,std::allocator<std::shared_ptr<rclcpp::node_interfaces::OnSetParametersCallbackHandle>>>::_M_realloc_insert<std::shared_ptr<rclcpp::node_interfaces::OnSetParametersCallbackHandle>>"
+      ]
+    },
+    {
+      "name": "CliffPlugin::init",
+      "namespace": "CliffPlugin",
+      "module": "CliffPlugin",
+      "entry_va": "0x00525eb0",
+      "size_bytes": 1692,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 14,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::rclcpp::ParameterValue::ParameterValue",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__cxx11::string::_M_replace",
+        "FUN_004b8270",
+        "FUN_004ba770",
+        "FUN_004ba890",
+        "FUN_007f4fb0",
+        "declare_parameter_if_not_declared",
+        "rclcpp::Parameter::get_value<bool>",
+        "rclcpp::detail::create_publisher<brewst::msg::CliffMask_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::CliffMask_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>",
+        "rclcpp::detail::create_publisher<brewst::msg::IrIntensity_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::IrIntensity_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>"
+      ]
+    },
+    {
+      "name": "StallPlugin::init",
+      "namespace": "StallPlugin",
+      "module": "StallPlugin",
+      "entry_va": "0x005a3880",
+      "size_bytes": 1412,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 14,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::rcl_service_get_default_options",
+        "<EXTERNAL>::rclcpp::QoS::get_rmw_qos_profile",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "<EXTERNAL>::rclcpp::ServicesQoS::ServicesQoS",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "FUN_004ba770",
+        "FUN_004ba890",
+        "FUN_00596110",
+        "FUN_0059db50",
+        "FUN_005a3300",
+        "FUN_007f4fb0",
+        "rclcpp::detail::create_publisher<brewst::msg::StallMask_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::StallMask_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<BumperPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x005110d0",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<BumperPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<CliffPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x00527270",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<CliffPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<ImuPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x0054cbe0",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<ImuPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<MousePlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x00585e00",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<MousePlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<SafetyPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x00766d10",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<SafetyPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<SlipPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x0058edb0",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<SlipPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<StallPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x00599540",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<StallPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<WheelDropPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x005a9aa0",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<WheelDropPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "class_loader::impl::registerPlugin<WheelsPlugin,MobilityPluginInterface>",
+      "namespace": "class_loader::impl",
+      "module": "class_loader_impl",
+      "entry_va": "0x005c60f0",
+      "size_bytes": 1380,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 20,
+      "callers": [
+        "class_loader::impl::registerPlugin<WheelsPlugin,MobilityPluginInterface>"
+      ],
+      "callees": [
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::AbstractMetaObjectBase",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::addOwningClassLoader",
+        "<EXTERNAL>::class_loader::impl::AbstractMetaObjectBase::setAssociatedLibraryPath",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyActiveClassLoader",
+        "<EXTERNAL>::class_loader::impl::getCurrentlyLoadingLibraryName[abi:cxx11]",
+        "<EXTERNAL>::class_loader::impl::getFactoryMapForBaseClass",
+        "<EXTERNAL>::class_loader::impl::getPluginBaseToFactoryMapMapMutex",
+        "<EXTERNAL>::class_loader::impl::hasANonPurePluginLibraryBeenOpened",
+        "<EXTERNAL>::console_bridge::log",
+        "<EXTERNAL>::memcmp",
+        "<EXTERNAL>::memcpy",
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::std::_Rb_tree_insert_and_rebalance",
+        "<EXTERNAL>::std::__cxx11::string::_M_create",
+        "<EXTERNAL>::std::__throw_logic_error",
+        "<EXTERNAL>::std::__throw_system_error",
+        "std::_Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>,std::_Select1st<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>,std::less<std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,class_loader::impl::AbstractMetaObjectBase*>>>::_M_get_insert_hint_unique_pos"
+      ]
+    },
+    {
+      "name": "SafetyPlugin::init",
+      "namespace": "SafetyPlugin",
+      "module": "SafetyPlugin",
+      "entry_va": "0x00770ee0",
+      "size_bytes": 1364,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 13,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::rcl_service_get_default_options",
+        "<EXTERNAL>::rclcpp::QoS::get_rmw_qos_profile",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "<EXTERNAL>::rclcpp::ServicesQoS::ServicesQoS",
+        "FUN_004ba770",
+        "FUN_004ba890",
+        "FUN_007623a0",
+        "FUN_0076afc0",
+        "FUN_00770960",
+        "FUN_007f4fb0",
+        "rclcpp::detail::create_publisher<brewst::msg::SafetyStatus_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::SafetyStatus_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>"
+      ]
+    },
+    {
+      "name": "MousePlugin::set_mouse_calibration",
+      "namespace": "MousePlugin",
+      "module": "MousePlugin",
+      "entry_va": "0x005854c0",
+      "size_bytes": 1276,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 21,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::_Unwind_Resume",
+        "<EXTERNAL>::operator.new",
+        "<EXTERNAL>::rclcpp::Parameter::as_double_array",
+        "<EXTERNAL>::rclcpp::Parameter::get_name[abi:cxx11]",
+        "<EXTERNAL>::std::__cxx11::string::_M_dispose",
+        "<EXTERNAL>::std::__cxx11::string::_M_replace",
+        "<EXTERNAL>::std::__cxx11::string::compare",
+        "<EXTERNAL>::std::__exception_ptr::exception_ptr::_M_addref",
+        "<EXTERNAL>::std::__exception_ptr::exception_ptr::_M_release",
+        "<EXTERNAL>::std::__future_base::_Result_base::_Result_base",
+        "<EXTERNAL>::std::__throw_future_error",
+        "<EXTERNAL>::std::rethrow_exception",
+        "FUN_004b79b0",
+        "FUN_004ba770",
+        "FUN_004cc160",
+        "FUN_00582b40",
+        "FUN_00582e90",
+        "FUN_00582fe0",
+        "FUN_00585360",
+        "FUN_007f4f80",
+        "FUN_007f4fb0"
+      ]
+    },
+    {
+      "name": "ImuPlugin::activate",
+      "namespace": "ImuPlugin",
+      "module": "ImuPlugin",
+      "entry_va": "0x0054c2c0",
+      "size_bytes": 1024,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 13,
+      "callers": [],
+      "callees": [
+        "FUN_00540390",
+        "FUN_00540450",
+        "FUN_00540510",
+        "FUN_005405d0",
+        "FUN_00540690",
+        "FUN_00540750",
+        "FUN_0054ba80",
+        "FUN_0054bbe0",
+        "FUN_0054bd40",
+        "FUN_0054bea0",
+        "FUN_0054c000",
+        "FUN_0054c160",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "BumperPlugin::init",
+      "namespace": "BumperPlugin",
+      "module": "BumperPlugin",
+      "entry_va": "0x005108d0",
+      "size_bytes": 988,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 11,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::rclcpp::ParameterValue::ParameterValue",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "<EXTERNAL>::std::__cxx11::string::_M_replace",
+        "FUN_004b8270",
+        "FUN_004ba770",
+        "FUN_004ba890",
+        "FUN_007f4fb0",
+        "declare_parameter_if_not_declared",
+        "rclcpp::detail::create_publisher<brewst::msg::BumpMask_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::BumpMask_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>"
+      ]
+    },
+    {
+      "name": "WheelsPlugin::activate",
+      "namespace": "WheelsPlugin",
+      "module": "WheelsPlugin",
+      "entry_va": "0x005c55d0",
+      "size_bytes": 660,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "FUN_00523460",
+        "FUN_005267e0",
+        "FUN_005b9f40",
+        "FUN_005ba0d0",
+        "FUN_005ba380",
+        "FUN_005ba510",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "CliffPlugin::activate",
+      "namespace": "CliffPlugin",
+      "module": "CliffPlugin",
+      "entry_va": "0x00526aa0",
+      "size_bytes": 564,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "FUN_005233a0",
+        "FUN_00523460",
+        "FUN_00523520",
+        "FUN_00526680",
+        "FUN_005267e0",
+        "FUN_00526940",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "SlipPlugin::init",
+      "namespace": "SlipPlugin",
+      "module": "SlipPlugin",
+      "entry_va": "0x0058e840",
+      "size_bytes": 488,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "FUN_004ba770",
+        "FUN_004ba890",
+        "FUN_007f4fb0",
+        "rclcpp::detail::create_publisher<brewst::msg::SlipStatus_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::SlipStatus_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>"
+      ]
+    },
+    {
+      "name": "WheelDropPlugin::init",
+      "namespace": "WheelDropPlugin",
+      "module": "WheelDropPlugin",
+      "entry_va": "0x005a9530",
+      "size_bytes": 488,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "<EXTERNAL>::rclcpp::QoSInitialization::from_rmw",
+        "<EXTERNAL>::rclcpp::SensorDataQoS::SensorDataQoS",
+        "FUN_004ba770",
+        "FUN_004ba890",
+        "FUN_007f4fb0",
+        "rclcpp::detail::create_publisher<brewst::msg::WheelDrops_<std::allocator<void>>,std::allocator<void>,rclcpp::Publisher<brewst::msg::WheelDrops_<std::allocator<void>>,std::allocator<void>>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>,std::shared_ptr<rclcpp::node_interfaces::NodeTopicsInterface>>"
+      ]
+    },
+    {
+      "name": "SafetyPlugin::activate",
+      "namespace": "SafetyPlugin",
+      "module": "SafetyPlugin",
+      "entry_va": "0x00766660",
+      "size_bytes": 384,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 5,
+      "callers": [],
+      "callees": [
+        "FUN_00762d20",
+        "FUN_00762de0",
+        "FUN_007663a0",
+        "FUN_00766500",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "WheelsPlugin::~WheelsPlugin",
+      "namespace": "WheelsPlugin",
+      "module": "WheelsPlugin",
+      "entry_va": "0x005ba760",
+      "size_bytes": 256,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 4,
+      "callers": [
+        "WheelsPlugin::~WheelsPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "FUN_004ba770",
+        "WheelsPlugin::deactivate",
+        "vstat::Aggregator::~Aggregator"
+      ]
+    },
+    {
+      "name": "StallPlugin::activate",
+      "namespace": "StallPlugin",
+      "module": "StallPlugin",
+      "entry_va": "0x005991d0",
+      "size_bytes": 220,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 3,
+      "callers": [],
+      "callees": [
+        "FUN_00596820",
+        "FUN_00598970",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "ImuPlugin::~ImuPlugin",
+      "namespace": "ImuPlugin",
+      "module": "ImuPlugin",
+      "entry_va": "0x00540bc0",
+      "size_bytes": 216,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "ImuPlugin::~ImuPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "FUN_004ba770",
+        "ImuPlugin::deactivate"
+      ]
+    },
+    {
+      "name": "BumperPlugin::activate",
+      "namespace": "BumperPlugin",
+      "module": "BumperPlugin",
+      "entry_va": "0x00510d70",
+      "size_bytes": 212,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "FUN_004fe190"
+      ],
+      "callees": [
+        "FUN_0050f0a0",
+        "FUN_00510070",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "MousePlugin::activate",
+      "namespace": "MousePlugin",
+      "module": "MousePlugin",
+      "entry_va": "0x00585aa0",
+      "size_bytes": 212,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 3,
+      "callers": [],
+      "callees": [
+        "FUN_00582a80",
+        "FUN_00585200",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "SlipPlugin::activate",
+      "namespace": "SlipPlugin",
+      "module": "SlipPlugin",
+      "entry_va": "0x0058ea50",
+      "size_bytes": 212,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 3,
+      "callers": [],
+      "callees": [
+        "FUN_00523460",
+        "FUN_005267e0",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "WheelDropPlugin::activate",
+      "namespace": "WheelDropPlugin",
+      "module": "WheelDropPlugin",
+      "entry_va": "0x005a9740",
+      "size_bytes": 212,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 3,
+      "callers": [],
+      "callees": [
+        "FUN_00523460",
+        "FUN_005267e0",
+        "std::vector<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>,std::allocator<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>>::_M_realloc_insert<std::_Rb_tree_const_iterator<std::pair<std::type_index_const,boost::any>>>"
+      ]
+    },
+    {
+      "name": "MousePlugin::~MousePlugin",
+      "namespace": "MousePlugin",
+      "module": "MousePlugin",
+      "entry_va": "0x005837c0",
+      "size_bytes": 200,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "MousePlugin::~MousePlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "FUN_004ba770",
+        "MousePlugin::deactivate"
+      ]
+    },
+    {
+      "name": "SafetyPlugin::~SafetyPlugin",
+      "namespace": "SafetyPlugin",
+      "module": "SafetyPlugin",
+      "entry_va": "0x00763b80",
+      "size_bytes": 132,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "SafetyPlugin::~SafetyPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "FUN_004ba770",
+        "SafetyPlugin::deactivate"
+      ]
+    },
+    {
+      "name": "StallPlugin::~StallPlugin",
+      "namespace": "StallPlugin",
+      "module": "StallPlugin",
+      "entry_va": "0x00596a60",
+      "size_bytes": 132,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "StallPlugin::~StallPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "FUN_004ba770",
+        "StallPlugin::deactivate"
+      ]
+    },
+    {
+      "name": "WheelsPlugin::WheelsPlugin",
+      "namespace": "WheelsPlugin",
+      "module": "WheelsPlugin",
+      "entry_va": "0x005b9a30",
+      "size_bytes": 124,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "WheelsPlugin::WheelsPlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "CliffPlugin::~CliffPlugin",
+      "namespace": "CliffPlugin",
+      "module": "CliffPlugin",
+      "entry_va": "0x005238b0",
+      "size_bytes": 120,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "CliffPlugin::~CliffPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "CliffPlugin::deactivate",
+        "FUN_004ba770"
+      ]
+    },
+    {
+      "name": "ImuPlugin::deactivate",
+      "namespace": "ImuPlugin",
+      "module": "ImuPlugin",
+      "entry_va": "0x00537040",
+      "size_bytes": 116,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "ImuPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "SafetyPlugin::deactivate",
+      "namespace": "SafetyPlugin",
+      "module": "SafetyPlugin",
+      "entry_va": "0x00761110",
+      "size_bytes": 116,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "SafetyPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "WheelsPlugin::deactivate",
+      "namespace": "WheelsPlugin",
+      "module": "WheelsPlugin",
+      "entry_va": "0x005af8f0",
+      "size_bytes": 116,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "WheelsPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "BumperPlugin::deactivate",
+      "namespace": "BumperPlugin",
+      "module": "BumperPlugin",
+      "entry_va": "0x0050dfc0",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "BumperPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "BumperPlugin::~BumperPlugin",
+      "namespace": "BumperPlugin",
+      "module": "BumperPlugin",
+      "entry_va": "0x0050f1d0",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "BumperPlugin::~BumperPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "BumperPlugin::deactivate",
+        "FUN_004ba770"
+      ]
+    },
+    {
+      "name": "CliffPlugin::deactivate",
+      "namespace": "CliffPlugin",
+      "module": "CliffPlugin",
+      "entry_va": "0x00520c70",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "CliffPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "MousePlugin::deactivate",
+      "namespace": "MousePlugin",
+      "module": "MousePlugin",
+      "entry_va": "0x005811e0",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "MousePlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "SlipPlugin::deactivate",
+      "namespace": "SlipPlugin",
+      "module": "SlipPlugin",
+      "entry_va": "0x0058c360",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "SlipPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "SlipPlugin::~SlipPlugin",
+      "namespace": "SlipPlugin",
+      "module": "SlipPlugin",
+      "entry_va": "0x0058d2a0",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "SlipPlugin::~SlipPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "FUN_004ba770",
+        "SlipPlugin::deactivate"
+      ]
+    },
+    {
+      "name": "WheelDropPlugin::deactivate",
+      "namespace": "WheelDropPlugin",
+      "module": "WheelDropPlugin",
+      "entry_va": "0x005a7050",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "WheelDropPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "WheelDropPlugin::~WheelDropPlugin",
+      "namespace": "WheelDropPlugin",
+      "module": "WheelDropPlugin",
+      "entry_va": "0x005a7f90",
+      "size_bytes": 108,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "WheelDropPlugin::~WheelDropPlugin"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "FUN_004ba770",
+        "WheelDropPlugin::deactivate"
+      ]
+    },
+    {
+      "name": "StallPlugin::deactivate",
+      "namespace": "StallPlugin",
+      "module": "StallPlugin",
+      "entry_va": "0x00594c20",
+      "size_bytes": 96,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "StallPlugin::deactivate"
+      ],
+      "callees": []
+    },
+    {
+      "name": "ImuPlugin::ImuPlugin",
+      "namespace": "ImuPlugin",
+      "module": "ImuPlugin",
+      "entry_va": "0x00540890",
+      "size_bytes": 72,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "ImuPlugin::ImuPlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "SafetyPlugin::incoming_safety_actuator_status",
+      "namespace": "SafetyPlugin",
+      "module": "SafetyPlugin",
+      "entry_va": "0x00763600",
+      "size_bytes": 52,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "SafetyPlugin::incoming_safety_actuator_status"
+      ],
+      "callees": []
+    },
+    {
+      "name": "StallPlugin::StallPlugin",
+      "namespace": "StallPlugin",
+      "module": "StallPlugin",
+      "entry_va": "0x005969e0",
+      "size_bytes": 52,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "StallPlugin::StallPlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "CliffPlugin::CliffPlugin",
+      "namespace": "CliffPlugin",
+      "module": "CliffPlugin",
+      "entry_va": "0x00523840",
+      "size_bytes": 48,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "CliffPlugin::CliffPlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "MousePlugin::MousePlugin",
+      "namespace": "MousePlugin",
+      "module": "MousePlugin",
+      "entry_va": "0x00582e00",
+      "size_bytes": 48,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "MousePlugin::MousePlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "BumperPlugin::BumperPlugin",
+      "namespace": "BumperPlugin",
+      "module": "BumperPlugin",
+      "entry_va": "0x0050f160",
+      "size_bytes": 36,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "BumperPlugin::BumperPlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "SlipPlugin::SlipPlugin",
+      "namespace": "SlipPlugin",
+      "module": "SlipPlugin",
+      "entry_va": "0x0058d230",
+      "size_bytes": 36,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "SlipPlugin::SlipPlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "WheelDropPlugin::WheelDropPlugin",
+      "namespace": "WheelDropPlugin",
+      "module": "WheelDropPlugin",
+      "entry_va": "0x005a7f20",
+      "size_bytes": 36,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 0,
+      "callers": [
+        "WheelDropPlugin::WheelDropPlugin"
+      ],
+      "callees": []
+    },
+    {
+      "name": "BumperPlugin::~BumperPlugin",
+      "namespace": "BumperPlugin",
+      "module": "BumperPlugin",
+      "entry_va": "0x0050f280",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 2,
+      "callers": [
+        "FUN_004fec10"
+      ],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "BumperPlugin::~BumperPlugin"
+      ]
+    },
+    {
+      "name": "CliffPlugin::~CliffPlugin",
+      "namespace": "CliffPlugin",
+      "module": "CliffPlugin",
+      "entry_va": "0x00523980",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "CliffPlugin::~CliffPlugin"
+      ]
+    },
+    {
+      "name": "ImuPlugin::~ImuPlugin",
+      "namespace": "ImuPlugin",
+      "module": "ImuPlugin",
+      "entry_va": "0x00540d50",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "ImuPlugin::~ImuPlugin"
+      ]
+    },
+    {
+      "name": "MousePlugin::~MousePlugin",
+      "namespace": "MousePlugin",
+      "module": "MousePlugin",
+      "entry_va": "0x00583920",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "MousePlugin::~MousePlugin"
+      ]
+    },
+    {
+      "name": "SafetyPlugin::~SafetyPlugin",
+      "namespace": "SafetyPlugin",
+      "module": "SafetyPlugin",
+      "entry_va": "0x00763c60",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "SafetyPlugin::~SafetyPlugin"
+      ]
+    },
+    {
+      "name": "SlipPlugin::~SlipPlugin",
+      "namespace": "SlipPlugin",
+      "module": "SlipPlugin",
+      "entry_va": "0x0058d350",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "SlipPlugin::~SlipPlugin"
+      ]
+    },
+    {
+      "name": "StallPlugin::~StallPlugin",
+      "namespace": "StallPlugin",
+      "module": "StallPlugin",
+      "entry_va": "0x00596b40",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "StallPlugin::~StallPlugin"
+      ]
+    },
+    {
+      "name": "WheelDropPlugin::~WheelDropPlugin",
+      "namespace": "WheelDropPlugin",
+      "module": "WheelDropPlugin",
+      "entry_va": "0x005a8040",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "WheelDropPlugin::~WheelDropPlugin"
+      ]
+    },
+    {
+      "name": "WheelsPlugin::~WheelsPlugin",
+      "namespace": "WheelsPlugin",
+      "module": "WheelsPlugin",
+      "entry_va": "0x005ba940",
+      "size_bytes": 28,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::operator.delete",
+        "WheelsPlugin::~WheelsPlugin"
+      ]
+    }
+  ]
+}

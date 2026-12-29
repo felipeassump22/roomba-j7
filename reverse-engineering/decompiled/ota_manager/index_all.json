@@ -1,0 +1,1359 @@
+{
+  "binary": "firmware/extracted/rootfs/opt/irobot/bin/ota_manager",
+  "binary_name": "ota_manager",
+  "binary_sha256": "024361803d6e69b419fcf8ffc94cf413b15d9e6da1eed205f00df8f4b2f172a2",
+  "filter": null,
+  "generated_utc": "2026-12-14T13:45:05.150120+00:00",
+  "elapsed_seconds": 10.61,
+  "decompiled_count": 60,
+  "modules": [
+    "global"
+  ],
+  "files": [
+    "reverse-engineering/decompiled/ota_manager/global.c"
+  ],
+  "functions": [
+    {
+      "name": "FUN_00105ea8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00105ea8",
+      "size_bytes": 5748,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 25,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::BIO_ctrl",
+        "<EXTERNAL>::BIO_free",
+        "<EXTERNAL>::BIO_new",
+        "<EXTERNAL>::BIO_new_mem_buf",
+        "<EXTERNAL>::BIO_s_file",
+        "<EXTERNAL>::ERR_get_error",
+        "<EXTERNAL>::PEM_read_bio_RSA_PUBKEY",
+        "<EXTERNAL>::PEM_read_bio_X509",
+        "<EXTERNAL>::RSA_free",
+        "<EXTERNAL>::RSA_public_decrypt",
+        "<EXTERNAL>::SHA256_Final",
+        "<EXTERNAL>::SHA256_Init",
+        "<EXTERNAL>::SHA256_Update",
+        "<EXTERNAL>::__memcpy_chk",
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__strncpy_chk",
+        "<EXTERNAL>::access",
+        "<EXTERNAL>::aos_pthread_cond_mutex_lock",
+        "<EXTERNAL>::aos_pthread_cond_mutex_unlock",
+        "<EXTERNAL>::aos_pthread_cond_signal",
+        "<EXTERNAL>::clock_gettime",
+        "<EXTERNAL>::close",
+        "<EXTERNAL>::fdatasync",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::json_delete"
+      ]
+    },
+    {
+      "name": "FUN_001079c8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x001079c8",
+      "size_bytes": 1724,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 20,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::SHA256_Final",
+        "<EXTERNAL>::SHA256_Init",
+        "<EXTERNAL>::__errno_location",
+        "<EXTERNAL>::__sprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::close",
+        "<EXTERNAL>::curl_easy_cleanup",
+        "<EXTERNAL>::curl_easy_init",
+        "<EXTERNAL>::curl_easy_perform",
+        "<EXTERNAL>::curl_easy_setopt",
+        "<EXTERNAL>::curl_easy_strerror",
+        "<EXTERNAL>::curl_global_cleanup",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::malloc",
+        "<EXTERNAL>::open",
+        "<EXTERNAL>::remove",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_00104c78",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00109330",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00109330",
+      "size_bytes": 1036,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 10,
+      "callers": [
+        "log_format"
+      ],
+      "callees": [
+        "<EXTERNAL>::__fprintf_chk",
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::__syslog_chk",
+        "<EXTERNAL>::__vsnprintf_chk",
+        "<EXTERNAL>::clock_gettime",
+        "<EXTERNAL>::fwrite",
+        "<EXTERNAL>::memset",
+        "<EXTERNAL>::snprintf",
+        "<EXTERNAL>::strlen"
+      ]
+    },
+    {
+      "name": "FUN_00103a38",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00103a38",
+      "size_bytes": 984,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 14,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::fclose",
+        "<EXTERNAL>::fgets",
+        "<EXTERNAL>::fopen",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::fseek",
+        "<EXTERNAL>::ftell",
+        "<EXTERNAL>::malloc",
+        "<EXTERNAL>::strlen",
+        "<EXTERNAL>::strncmp",
+        "FUN_001037f0",
+        "FUN_00109ea0",
+        "FUN_0010c490",
+        "FUN_0010c890",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00104eec",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00104eec",
+      "size_bytes": 884,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 10,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__errno_location",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::strncasecmp",
+        "<EXTERNAL>::strtol",
+        "FUN_001037f0",
+        "FUN_0010a4f8",
+        "FUN_0010a6b0",
+        "FUN_0010c728",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00108ef0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00108ef0",
+      "size_bytes": 716,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 5,
+      "callers": [
+        "log_format"
+      ],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::__vfprintf_chk",
+        "<EXTERNAL>::__vsyslog_chk",
+        "<EXTERNAL>::memset"
+      ]
+    },
+    {
+      "name": "FUN_00107728",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00107728",
+      "size_bytes": 668,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 6,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::fdatasync",
+        "<EXTERNAL>::strncmp",
+        "<EXTERNAL>::write",
+        "FUN_001037f0",
+        "FUN_00107628",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010bc50",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010bc50",
+      "size_bytes": 660,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__errno_location",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::execl",
+        "<EXTERNAL>::fork",
+        "<EXTERNAL>::waitpid",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_001047b8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x001047b8",
+      "size_bytes": 644,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 12,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::calloc",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::json_delete",
+        "<EXTERNAL>::json_loads",
+        "<EXTERNAL>::json_unpack",
+        "<EXTERNAL>::mqtt_app_publish",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_001046f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00103f38",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00103f38",
+      "size_bytes": 628,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 15,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::firr_complete_transfer",
+        "<EXTERNAL>::firr_get_req_handle_using_topic",
+        "<EXTERNAL>::firr_handle_set_log_level_request",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::get_firr_message_type",
+        "<EXTERNAL>::json_delete",
+        "<EXTERNAL>::json_loads",
+        "<EXTERNAL>::json_object_get",
+        "<EXTERNAL>::strcmp",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_0010ac98",
+        "log_format",
+        "thunk_FUN_0010afc0"
+      ]
+    },
+    {
+      "name": "FUN_00103800",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00103800",
+      "size_bytes": 568,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 11,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::malloc",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_0010a4f8",
+        "FUN_0010a6b0",
+        "FUN_0010b590",
+        "FUN_0010c728",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00104a40",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00104a40",
+      "size_bytes": 564,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 13,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::aos_pthread_cond_destroy",
+        "<EXTERNAL>::aos_pthread_cond_init",
+        "<EXTERNAL>::aos_pthread_cond_mutex_lock",
+        "<EXTERNAL>::aos_pthread_cond_mutex_unlock",
+        "<EXTERNAL>::aos_pthread_cond_wait",
+        "<EXTERNAL>::firr_lib_init",
+        "<EXTERNAL>::mqtt_app_create",
+        "<EXTERNAL>::mqtt_app_exit",
+        "<EXTERNAL>::mqtt_app_init",
+        "<EXTERNAL>::mqtt_app_register_on_connect_cb",
+        "FUN_001037f0",
+        "FUN_001041b0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010b740",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010b740",
+      "size_bytes": 532,
+      "decompiled_ok": true,
+      "callers_count": 2,
+      "callees_count": 8,
+      "callers": [
+        "FUN_0010b958",
+        "FUN_0010d548"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::__xstat",
+        "<EXTERNAL>::close",
+        "<EXTERNAL>::open",
+        "<EXTERNAL>::read",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_001044f8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x001044f8",
+      "size_bytes": 504,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 11,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::firr_alloc_req_handle",
+        "<EXTERNAL>::firr_free_req_handle",
+        "<EXTERNAL>::firr_transfer",
+        "<EXTERNAL>::json_delete",
+        "<EXTERNAL>::json_integer_value",
+        "<EXTERNAL>::json_loads",
+        "<EXTERNAL>::json_object_get",
+        "<EXTERNAL>::memset",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_001052a8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x001052a8",
+      "size_bytes": 496,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 10,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::aos_pthread_cond_mutex_lock",
+        "<EXTERNAL>::aos_pthread_cond_mutex_unlock",
+        "<EXTERNAL>::clock_gettime",
+        "<EXTERNAL>::json_object_get",
+        "<EXTERNAL>::json_string_value",
+        "<EXTERNAL>::strcmp",
+        "<EXTERNAL>::strlen",
+        "<EXTERNAL>::strncmp",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00109ea0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00109ea0",
+      "size_bytes": 464,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 13,
+      "callers": [
+        "FUN_00103a38"
+      ],
+      "callees": [
+        "<EXTERNAL>::__ctype_b_loc",
+        "<EXTERNAL>::__errno_location",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::sleep",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_0010a4f8",
+        "FUN_0010a6b0",
+        "FUN_0010c490",
+        "FUN_0010c728",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00109be0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00109be0",
+      "size_bytes": 456,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 12,
+      "callers": [
+        "FUN_00109be0"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::__vfprintf_chk",
+        "<EXTERNAL>::abort",
+        "<EXTERNAL>::fputc",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_00109be0",
+        "FUN_0010a4f8",
+        "FUN_0010a6b0",
+        "FUN_0010c490",
+        "FUN_0010c728",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00105508",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00105508",
+      "size_bytes": 444,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 5,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::__ctype_b_loc",
+        "<EXTERNAL>::strlen",
+        "<EXTERNAL>::strncmp",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010a4f8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010a4f8",
+      "size_bytes": 436,
+      "decompiled_ok": true,
+      "callers_count": 6,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00103800",
+        "FUN_00104eec",
+        "FUN_00109be0",
+        "FUN_00109da8",
+        "FUN_00109ea0",
+        "FUN_0010cb58"
+      ],
+      "callees": [
+        "<EXTERNAL>::__errno_location",
+        "<EXTERNAL>::popen",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::strerror",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010dbd8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010dbd8",
+      "size_bytes": 428,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::json_delete",
+        "<EXTERNAL>::json_dumps",
+        "<EXTERNAL>::json_pack",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010dd88",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010dd88",
+      "size_bytes": 428,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::json_delete",
+        "<EXTERNAL>::json_dumps",
+        "<EXTERNAL>::json_pack",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010df38",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010df38",
+      "size_bytes": 428,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::json_delete",
+        "<EXTERNAL>::json_dumps",
+        "<EXTERNAL>::json_pack",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010a1e8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010a1e8",
+      "size_bytes": 396,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 9,
+      "callers": [
+        "FUN_00105760"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::pthread_attr_destroy",
+        "<EXTERNAL>::pthread_attr_init",
+        "<EXTERNAL>::pthread_attr_setdetachstate",
+        "<EXTERNAL>::pthread_create",
+        "<EXTERNAL>::pthread_setname_np",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010b37c",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010b37c",
+      "size_bytes": 392,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 5,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::mkdir",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_001091c0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x001091c0",
+      "size_bytes": 368,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 6,
+      "callers": [
+        "FUN_00109740"
+      ],
+      "callees": [
+        "<EXTERNAL>::__fprintf_chk",
+        "<EXTERNAL>::calloc",
+        "<EXTERNAL>::fopen",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::openlog",
+        "<EXTERNAL>::setvbuf"
+      ]
+    },
+    {
+      "name": "FUN_0010c728",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010c728",
+      "size_bytes": 360,
+      "decompiled_ok": true,
+      "callers_count": 5,
+      "callees_count": 8,
+      "callers": [
+        "FUN_00103800",
+        "FUN_00104eec",
+        "FUN_00109be0",
+        "FUN_00109da8",
+        "FUN_00109ea0"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::fgets",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::realloc",
+        "<EXTERNAL>::strcpy",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010d994",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010d994",
+      "size_bytes": 356,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::memset",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_0010c018",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00105d48",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00105d48",
+      "size_bytes": 352,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 6,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_00105ae0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00104d90",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00104d90",
+      "size_bytes": 348,
+      "decompiled_ok": true,
+      "callers_count": 2,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00105498",
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::aos_pthread_cond_mutex_lock",
+        "<EXTERNAL>::aos_pthread_cond_mutex_unlock",
+        "<EXTERNAL>::clock_gettime",
+        "FUN_001037f0",
+        "FUN_0010d668",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00105988",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00105988",
+      "size_bytes": 344,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::__sprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_00104368",
+        "FUN_001043f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010afc0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010afc0",
+      "size_bytes": 344,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 6,
+      "callers": [
+        "FUN_0010ad84"
+      ],
+      "callees": [
+        "<EXTERNAL>::aos_pthread_cond_mutex_lock",
+        "<EXTERNAL>::aos_pthread_cond_mutex_unlock",
+        "<EXTERNAL>::aos_pthread_cond_signal",
+        "<EXTERNAL>::malloc",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_001041b0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x001041b0",
+      "size_bytes": 336,
+      "decompiled_ok": true,
+      "callers_count": 2,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00104300",
+        "FUN_00104a40"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::pthread_attr_init",
+        "<EXTERNAL>::pthread_attr_setdetachstate",
+        "<EXTERNAL>::pthread_create",
+        "<EXTERNAL>::pthread_setname_np",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010d2d0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010d2d0",
+      "size_bytes": 336,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 6,
+      "callers": [
+        "FUN_0010d548"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::__xstat",
+        "<EXTERNAL>::strlen",
+        "<EXTERNAL>::strncmp",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010cdac",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010cdac",
+      "size_bytes": 332,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 3,
+      "callers": [],
+      "callees": [
+        "FUN_001037f0",
+        "FUN_0010cb58",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010d014",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010d014",
+      "size_bytes": 324,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 1,
+      "callers": [],
+      "callees": [
+        "FUN_0010cb58"
+      ]
+    },
+    {
+      "name": "FUN_00105760",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00105760",
+      "size_bytes": 316,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 5,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::aos_pthread_cond_init",
+        "FUN_001037f0",
+        "FUN_001056c8",
+        "FUN_0010a1e8",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010c018",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010c018",
+      "size_bytes": 312,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 3,
+      "callers": [
+        "FUN_0010d994"
+      ],
+      "callees": [
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::malloc",
+        "<EXTERNAL>::strlen"
+      ]
+    },
+    {
+      "name": "FUN_0010d85c",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010d85c",
+      "size_bytes": 312,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::chown",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::getgrnam",
+        "<EXTERNAL>::getpwnam",
+        "FUN_001037f0",
+        "FUN_0010b2a8",
+        "log_format"
+      ]
+    },
+    {
+      "name": "log_set_level_using_str",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x001098d8",
+      "size_bytes": 312,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::strcmp",
+        "<EXTERNAL>::strlen"
+      ]
+    },
+    {
+      "name": "FUN_0010b590",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010b590",
+      "size_bytes": 308,
+      "decompiled_ok": true,
+      "callers_count": 2,
+      "callees_count": 8,
+      "callers": [
+        "FUN_00103800",
+        "FUN_0010b6c8"
+      ],
+      "callees": [
+        "<EXTERNAL>::close",
+        "<EXTERNAL>::creat",
+        "<EXTERNAL>::fchmod",
+        "<EXTERNAL>::fdatasync",
+        "<EXTERNAL>::remove",
+        "<EXTERNAL>::write",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010cb58",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010cb58",
+      "size_bytes": 308,
+      "decompiled_ok": true,
+      "callers_count": 8,
+      "callees_count": 8,
+      "callers": [
+        "FUN_0010cc8c",
+        "FUN_0010ccec",
+        "FUN_0010cd4c",
+        "FUN_0010cdac",
+        "FUN_0010cef8",
+        "FUN_0010cf54",
+        "FUN_0010cfb4",
+        "FUN_0010d014"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::fgets",
+        "<EXTERNAL>::memset",
+        "<EXTERNAL>::strstr",
+        "FUN_001037f0",
+        "FUN_0010a4f8",
+        "FUN_0010a6b0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010d6fc",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010d6fc",
+      "size_bytes": 308,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 5,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::strcmp",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_0010b6c8",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010c8f8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010c8f8",
+      "size_bytes": 300,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 3,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::strstr",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010d420",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010d420",
+      "size_bytes": 296,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 8,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::__xstat",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::strlen",
+        "<EXTERNAL>::strncmp",
+        "FUN_001037f0",
+        "FUN_0010b2a8",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010ab78",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010ab78",
+      "size_bytes": 288,
+      "decompiled_ok": true,
+      "callers_count": 2,
+      "callees_count": 4,
+      "callers": [
+        "FUN_0010ac98",
+        "FUN_0010ace8"
+      ],
+      "callees": [
+        "<EXTERNAL>::calloc",
+        "<EXTERNAL>::memcpy",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00104c78",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00104c78",
+      "size_bytes": 280,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 5,
+      "callers": [
+        "FUN_001079c8"
+      ],
+      "callees": [
+        "<EXTERNAL>::aos_pthread_cond_mutex_lock",
+        "<EXTERNAL>::aos_pthread_cond_mutex_unlock",
+        "<EXTERNAL>::aos_pthread_cond_timedwait",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010751c",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010751c",
+      "size_bytes": 264,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 5,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::close",
+        "<EXTERNAL>::open",
+        "<EXTERNAL>::read",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00107628",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00107628",
+      "size_bytes": 256,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00107728"
+      ],
+      "callees": [
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::json_dumps",
+        "<EXTERNAL>::json_pack",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_00104368",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010aa78",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010aa78",
+      "size_bytes": 256,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 4,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00109da8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00109da8",
+      "size_bytes": 248,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 8,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::strlen",
+        "FUN_001037f0",
+        "FUN_0010a4f8",
+        "FUN_0010a6b0",
+        "FUN_0010c490",
+        "FUN_0010c728",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010a7a8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010a7a8",
+      "size_bytes": 248,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 4,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010c394",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010c394",
+      "size_bytes": 248,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 6,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::malloc",
+        "<EXTERNAL>::realloc",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_00105b58",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00105b58",
+      "size_bytes": 244,
+      "decompiled_ok": true,
+      "callers_count": 2,
+      "callees_count": 4,
+      "callers": [
+        "FUN_00105c50",
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::__sprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::strlen",
+        "FUN_00105ae0"
+      ]
+    },
+    {
+      "name": "FUN_0010a6b0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010a6b0",
+      "size_bytes": 244,
+      "decompiled_ok": true,
+      "callers_count": 6,
+      "callees_count": 7,
+      "callers": [
+        "FUN_00103800",
+        "FUN_00104eec",
+        "FUN_00109be0",
+        "FUN_00109da8",
+        "FUN_00109ea0",
+        "FUN_0010cb58"
+      ],
+      "callees": [
+        "<EXTERNAL>::__errno_location",
+        "<EXTERNAL>::pclose",
+        "<EXTERNAL>::pthread_mutex_lock",
+        "<EXTERNAL>::pthread_mutex_unlock",
+        "<EXTERNAL>::strerror",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010a8a0",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010a8a0",
+      "size_bytes": 244,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 4,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__snprintf_chk",
+        "<EXTERNAL>::__stack_chk_fail",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010c2a4",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010c2a4",
+      "size_bytes": 240,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 7,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "<EXTERNAL>::calloc",
+        "<EXTERNAL>::strlen",
+        "<EXTERNAL>::uuid_generate",
+        "<EXTERNAL>::uuid_unparse_upper",
+        "FUN_001037f0",
+        "log_format"
+      ]
+    },
+    {
+      "name": "log_format",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00109af8",
+      "size_bytes": 232,
+      "decompiled_ok": true,
+      "callers_count": 25,
+      "callees_count": 3,
+      "callers": [
+        "FUN_00103800",
+        "FUN_00103a38",
+        "FUN_00103e70",
+        "FUN_00103ec4",
+        "FUN_00103f38",
+        "FUN_001041b0",
+        "FUN_00104300",
+        "FUN_00104368",
+        "FUN_001043f0",
+        "FUN_00104458",
+        "FUN_001044f8",
+        "FUN_001046f0",
+        "FUN_001047b8",
+        "FUN_00104a40",
+        "FUN_00104c78",
+        "FUN_00104d90",
+        "FUN_00104eec",
+        "FUN_001052a8",
+        "FUN_00105498",
+        "FUN_00105508",
+        "FUN_001056c8",
+        "FUN_00105760",
+        "FUN_00105988",
+        "FUN_00105ae0",
+        "FUN_00105c50"
+      ],
+      "callees": [
+        "<EXTERNAL>::__stack_chk_fail",
+        "FUN_00108ef0",
+        "FUN_00109330"
+      ]
+    },
+    {
+      "name": "FUN_00109a10",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00109a10",
+      "size_bytes": 228,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 2,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::strcmp",
+        "<EXTERNAL>::strlen"
+      ]
+    },
+    {
+      "name": "FUN_00105c50",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x00105c50",
+      "size_bytes": 224,
+      "decompiled_ok": true,
+      "callers_count": 1,
+      "callees_count": 9,
+      "callers": [
+        "FUN_00105ea8"
+      ],
+      "callees": [
+        "<EXTERNAL>::aos_pthread_cond_mutex_lock",
+        "<EXTERNAL>::aos_pthread_cond_mutex_unlock",
+        "<EXTERNAL>::aos_pthread_cond_signal",
+        "<EXTERNAL>::free",
+        "<EXTERNAL>::malloc",
+        "FUN_001037f0",
+        "FUN_001046f0",
+        "FUN_00105b58",
+        "log_format"
+      ]
+    },
+    {
+      "name": "FUN_0010daf8",
+      "namespace": "Global",
+      "module": "global",
+      "entry_va": "0x0010daf8",
+      "size_bytes": 224,
+      "decompiled_ok": true,
+      "callers_count": 0,
+      "callees_count": 6,
+      "callers": [],
+      "callees": [
+        "<EXTERNAL>::__ctype_b_loc",
+        "<EXTERNAL>::free",
+        "FUN_001037f0",
+        "FUN_0010b2a8",
+        "FUN_0010d548",
+        "log_format"
+      ]
+    }
+  ]
+}

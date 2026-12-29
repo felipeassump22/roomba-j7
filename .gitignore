@@ -1,21 +1,16 @@
 # Sapphire Project — .gitignore
-# CRITICAL: Keep proprietary firmware, extracted binaries, ML models, verbatim
-# firmware configs/IDLs, Ghidra DBs, and decompiled pseudocode OUT of public Git!
+# Keep large binary artifacts (>100 MB GitHub file limit) out of Git history;
+# they are published in the GitHub Release `sapphire-24.29.03-artifacts`.
 
-# Proprietary firmware binaries & extracted images
+# Large firmware binaries & extracted images (published in GitHub Release)
 firmware/original/*.signed
 firmware/original/*.bin
 firmware/original/*.img
 firmware/original/*.tar.gz
 firmware/extracted/
 
-# Reverse engineering binary databases, raw symbol dumps & proprietary pseudocode
+# Large Ghidra binary databases (>200 MB, published in GitHub Release)
 reverse-engineering/ghidra/
-reverse-engineering/decompiled/
-reverse-engineering/symbols/*.txt
-reverse-engineering/analysis/*.txt
-reverse-engineering/analysis/rea_*.json
-reverse-engineering/analysis/kernel_config_rea.json
 
 # Local credentials / device secrets (if ever added for local MQTT)
 *.env

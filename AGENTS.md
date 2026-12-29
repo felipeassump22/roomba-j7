@@ -5,7 +5,7 @@ This repository is structured for **multi-agent, evidence-driven reverse enginee
 ## 1. Hard Safety & Legal Boundaries (Non-Negotiable)
 1. **No physical device modification:** Never jailbreak, root, or flash modified firmware onto a physical Roomba j7 in this phase.
 2. **Never disable physical safety systems:** Cliff sensors, bumper switches, wheel-drop interlocks, stall protection, and the dedicated Safety MCU (`safety_d_EP1.bin.enc`) are strict safety invariants.
-3. **Zero proprietary leakage:** Never commit or publish `.signed` images, extracted binaries, ML model weights (`.tflite`, `.dlc`), verbatim firmware configs/IDLs, Ghidra databases, or decompiled proprietary C pseudocode. Verify `.gitignore` before any git operation.
+3. **Artifact storage & secret hygiene:** Never commit personal credentials, `.env` secrets, or local absolute user paths. Keep textual reverse engineering artifacts (`reverse-engineering/analysis/`, `symbols/`, `decompiled/`) in Git with repo-relative paths, and keep large binary artifacts (>100 MB: `.signed` firmware, extracted partitions/rootfs, and Ghidra databases) in the GitHub Release (`sapphire-24.29.03-artifacts`) rather than Git history.
 4. **No hallucinated symbols or findings:** Every claim must cite a verifiable artifact (file path, SHA-256, ELF VA, demangled symbol, ROS 2 `.msg`/`.action`, or REA Evidence ID).
 5. **Decompiled pseudocode != original source:** Never assume Ghidra C output is recompilable or semantically exact without checking AArch64 disassembly and `.rodata`.
 6. **Zero-trust AI auditing:** An LLM-flagged issue is a *hypothesis* until independently verified via disassembly, math/geometry proof, or deterministic simulation test.

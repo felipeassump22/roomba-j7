@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "runs": {
+    "libmobility-plugins.so:20037c3bc71a:SlipPlugin|WheelsPlugin|SafetyPlugin|ImuPlugin|MousePlugin|CliffPlugin|BumperPlugin|StallPlugin|WheelDropPlugin:80:16": {
+      "binary_name": "libmobility-plugins.so",
+      "binary_sha256": "20037c3bc71ac2aa0ea3a0d48f7eeb7fe7c89f78ceebf0cbed71f0457850ff40",
+      "filter": "SlipPlugin|WheelsPlugin|SafetyPlugin|ImuPlugin|MousePlugin|CliffPlugin|BumperPlugin|StallPlugin|WheelDropPlugin",
+      "decompiled_count": 65,
+      "index_file": "reverse-engineering/decompiled/libmobility-plugins.so/index_SlipPlugin_WheelsPlugin_SafetyPlugin_ImuPlugin_MousePlugin_CliffPlugin_BumperPlu.json",
+      "updated_utc": "2026-12-14T13:44:43.377669+00:00"
+    },
+    "ota_manager:024361803d6e:ALL:60:24": {
+      "binary_name": "ota_manager",
+      "binary_sha256": "024361803d6e69b419fcf8ffc94cf413b15d9e6da1eed205f00df8f4b2f172a2",
+      "filter": null,
+      "decompiled_count": 60,
+      "index_file": "reverse-engineering/decompiled/ota_manager/index_all.json",
+      "updated_utc": "2026-12-14T13:45:05.151114+00:00"
+    }
+  }
+}

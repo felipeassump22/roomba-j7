@@ -1,0 +1,197 @@
+{
+  "evidence_id": "ev_bad8e31cbeee78959648455116a4f222aedfb1179c914314f74416edbaf52ec7",
+  "subject": {
+    "name": "cleantrack",
+    "digest": {
+      "sha256": "163ebbbc21f94cd3b6668bff116b0da0fad1adc9f12cec31997a1cdba2ea09e7"
+    },
+    "local_path": "firmware/extracted/rootfs/opt/irobot/cleantrack/bin/cleantrack",
+    "format": "elf",
+    "architecture": "arm64"
+  },
+  "provider": {
+    "id": "rea-binary-hardening",
+    "name": "REA binary hardening parser",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_binary_hardening",
+  "parameters": {
+    "path": "firmware/extracted/rootfs/opt/irobot/cleantrack/bin/cleantrack",
+    "max_file_bytes": 104857600
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "firmware/extracted/rootfs/opt/irobot/cleantrack/bin/cleantrack",
+      "sha256": "163ebbbc21f94cd3b6668bff116b0da0fad1adc9f12cec31997a1cdba2ea09e7",
+      "bytes": 69776168
+    },
+    "format": "elf",
+    "images": [
+      {
+        "format": "elf",
+        "status": "parsed",
+        "reason": null,
+        "architecture": "arm64",
+        "bits": 64,
+        "byte_order": "little",
+        "machine": 183,
+        "slice": null,
+        "rows": [
+          {
+            "property": "pie",
+            "state": "disabled",
+            "confidence": "observed",
+            "basis": "e_type is ET_EXEC.",
+            "location": {
+              "offset": 16,
+              "bytes": 2
+            },
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "nx",
+            "state": "enabled",
+            "confidence": "observed",
+            "basis": "PT_GNU_STACK p_flags does not include PF_X.",
+            "location": {
+              "offset": 628,
+              "bytes": 4
+            },
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "relro",
+            "state": "enabled",
+            "confidence": "derived",
+            "basis": "PT_GNU_RELRO is present and BIND_NOW is set.",
+            "location": {
+              "offset": 512,
+              "bytes": 56
+            },
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "stack_protector",
+            "state": "unknown",
+            "confidence": "observed",
+            "basis": "ELF DT_GNU_HASH symbol table has 73281 entries, above the 65536-entry structural budget. This release has no runtime override.",
+            "location": null,
+            "note": "ELF DT_GNU_HASH symbol table has 73281 entries, above the 65536-entry structural budget. This release has no runtime override.",
+            "next_probe": null
+          },
+          {
+            "property": "fortify",
+            "state": "unknown",
+            "confidence": "observed",
+            "basis": "ELF DT_GNU_HASH symbol table has 73281 entries, above the 65536-entry structural budget. This release has no runtime override.",
+            "location": null,
+            "note": "ELF DT_GNU_HASH symbol table has 73281 entries, above the 65536-entry structural budget. This release has no runtime override.",
+            "next_probe": null
+          },
+          {
+            "property": "cet_ibt_shstk",
+            "state": "not_applicable",
+            "confidence": "observed",
+            "basis": "CET IBT and SHSTK notes apply to a different architecture.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "aarch64_bti_pac",
+            "state": "disabled",
+            "confidence": "observed",
+            "basis": "AArch64 BTI and PAC GNU property note is absent. These bits are opt-in.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "rpath",
+            "state": "enabled",
+            "confidence": "observed",
+            "basis": "DT_RPATH is present.",
+            "location": {
+              "offset": 69573632,
+              "bytes": 16
+            },
+            "note": "/usr/lib/brewst.so.d:$ORIGIN:$ORIGIN/../lib:/usr/lib/brewst.so.d",
+            "next_probe": null
+          },
+          {
+            "property": "runpath",
+            "state": "disabled",
+            "confidence": "observed",
+            "basis": "DT_RUNPATH is absent.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "stripped",
+            "state": "enabled",
+            "confidence": "observed",
+            "basis": "Section headers are present and none has type SHT_SYMTAB.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "This inspection reads headers, program tables, dynamic symbols, and imports. It does not execute the image or assess exploitability.",
+      "A missing stack-protector or fortify symbol does not establish that the protection is absent.",
+      "An undefined stack-protector or fortify symbol is a sign that some code uses the protection, not proof that all code does.",
+      "Authenticode and Mach-O code-signature rows report table or load-command presence, not signature validity.",
+      "PE control-flow guard state is the GuardFlags linker claim, not a check that CFG checks run.",
+      "Mach-O hardened runtime is not read here. inspect_signature owns CodeDirectory flags."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This inspection reads headers, program tables, dynamic symbols, and imports. It does not execute the image or assess exploitability.",
+    "A missing stack-protector or fortify symbol does not establish that the protection is absent.",
+    "An undefined stack-protector or fortify symbol is a sign that some code uses the protection, not proof that all code does.",
+    "Authenticode and Mach-O code-signature rows report table or load-command presence, not signature validity.",
+    "PE control-flow guard state is the GuardFlags linker claim, not a check that CFG checks run.",
+    "Mach-O hardened runtime is not read here. inspect_signature owns CodeDirectory flags."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "firmware/extracted/rootfs/opt/irobot/cleantrack/bin/cleantrack"
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 16,
+      "end": 18
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 628,
+      "end": 632
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 512,
+      "end": 568
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 69573632,
+      "end": 69573648
+    }
+  ],
+  "evidence_links": [],
+  "caller_input_path": "firmware/extracted/rootfs/opt/irobot/cleantrack/bin/cleantrack"
+}

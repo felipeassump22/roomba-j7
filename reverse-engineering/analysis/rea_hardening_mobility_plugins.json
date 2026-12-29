@@ -1,0 +1,197 @@
+{
+  "evidence_id": "ev_098ded57829d1a8b862028b55b1b93cfad407d357bfe708775a3a8ef71e0f2b7",
+  "subject": {
+    "name": "libmobility-plugins.so",
+    "digest": {
+      "sha256": "20037c3bc71ac2aa0ea3a0d48f7eeb7fe7c89f78ceebf0cbed71f0457850ff40"
+    },
+    "local_path": "firmware/extracted/rootfs/opt/irobot/cleantrack/lib/libmobility-plugins.so",
+    "format": "elf",
+    "architecture": "arm64"
+  },
+  "provider": {
+    "id": "rea-binary-hardening",
+    "name": "REA binary hardening parser",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_binary_hardening",
+  "parameters": {
+    "path": "firmware/extracted/rootfs/opt/irobot/cleantrack/lib/libmobility-plugins.so",
+    "max_file_bytes": 67108864
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "firmware/extracted/rootfs/opt/irobot/cleantrack/lib/libmobility-plugins.so",
+      "sha256": "20037c3bc71ac2aa0ea3a0d48f7eeb7fe7c89f78ceebf0cbed71f0457850ff40",
+      "bytes": 7469656
+    },
+    "format": "elf",
+    "images": [
+      {
+        "format": "elf",
+        "status": "parsed",
+        "reason": null,
+        "architecture": "arm64",
+        "bits": 64,
+        "byte_order": "little",
+        "machine": 183,
+        "slice": null,
+        "rows": [
+          {
+            "property": "pie",
+            "state": "not_applicable",
+            "confidence": "observed",
+            "basis": "e_type is ET_DYN without PT_INTERP or DF_1_PIE, so this is a shared object rather than a PIE executable.",
+            "location": {
+              "offset": 16,
+              "bytes": 2
+            },
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "nx",
+            "state": "enabled",
+            "confidence": "observed",
+            "basis": "PT_GNU_STACK p_flags does not include PF_X.",
+            "location": {
+              "offset": 572,
+              "bytes": 4
+            },
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "relro",
+            "state": "enabled",
+            "confidence": "derived",
+            "basis": "PT_GNU_RELRO is present and BIND_NOW is set.",
+            "location": {
+              "offset": 456,
+              "bytes": 56
+            },
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "stack_protector",
+            "state": "unknown",
+            "confidence": "observed",
+            "basis": "No __stack_chk_fail symbol was found in the dynamic symbol table. A static or stripped image can omit that import while still using a stack protector.",
+            "location": null,
+            "note": "No __stack_chk_fail symbol was found in the dynamic symbol table. A static or stripped image can omit that import while still using a stack protector.",
+            "next_probe": null
+          },
+          {
+            "property": "fortify",
+            "state": "unknown",
+            "confidence": "observed",
+            "basis": "No fortify symbol was found in the dynamic symbol table. A static or stripped image can omit those imports while still using FORTIFY.",
+            "location": null,
+            "note": "No fortify symbol was found in the dynamic symbol table. A static or stripped image can omit those imports while still using FORTIFY.",
+            "next_probe": null
+          },
+          {
+            "property": "cet_ibt_shstk",
+            "state": "not_applicable",
+            "confidence": "observed",
+            "basis": "CET IBT and SHSTK notes apply to a different architecture.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "aarch64_bti_pac",
+            "state": "disabled",
+            "confidence": "observed",
+            "basis": "AArch64 BTI and PAC GNU property note is absent. These bits are opt-in.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "rpath",
+            "state": "enabled",
+            "confidence": "observed",
+            "basis": "DT_RPATH is present.",
+            "location": {
+              "offset": 7423464,
+              "bytes": 16
+            },
+            "note": "/usr/lib/brewst.so.d:$ORIGIN:$ORIGIN/../lib:/usr/lib/brewst.so.d",
+            "next_probe": null
+          },
+          {
+            "property": "runpath",
+            "state": "disabled",
+            "confidence": "observed",
+            "basis": "DT_RUNPATH is absent.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          },
+          {
+            "property": "stripped",
+            "state": "enabled",
+            "confidence": "observed",
+            "basis": "Section headers are present and none has type SHT_SYMTAB.",
+            "location": null,
+            "note": null,
+            "next_probe": null
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "This inspection reads headers, program tables, dynamic symbols, and imports. It does not execute the image or assess exploitability.",
+      "A missing stack-protector or fortify symbol does not establish that the protection is absent.",
+      "An undefined stack-protector or fortify symbol is a sign that some code uses the protection, not proof that all code does.",
+      "Authenticode and Mach-O code-signature rows report table or load-command presence, not signature validity.",
+      "PE control-flow guard state is the GuardFlags linker claim, not a check that CFG checks run.",
+      "Mach-O hardened runtime is not read here. inspect_signature owns CodeDirectory flags."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This inspection reads headers, program tables, dynamic symbols, and imports. It does not execute the image or assess exploitability.",
+    "A missing stack-protector or fortify symbol does not establish that the protection is absent.",
+    "An undefined stack-protector or fortify symbol is a sign that some code uses the protection, not proof that all code does.",
+    "Authenticode and Mach-O code-signature rows report table or load-command presence, not signature validity.",
+    "PE control-flow guard state is the GuardFlags linker claim, not a check that CFG checks run.",
+    "Mach-O hardened runtime is not read here. inspect_signature owns CodeDirectory flags."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "firmware/extracted/rootfs/opt/irobot/cleantrack/lib/libmobility-plugins.so"
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 16,
+      "end": 18
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 572,
+      "end": 576
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 456,
+      "end": 512
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 7423464,
+      "end": 7423480
+    }
+  ],
+  "evidence_links": [],
+  "caller_input_path": "firmware/extracted/rootfs/opt/irobot/cleantrack/lib/libmobility-plugins.so"
+}

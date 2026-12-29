@@ -1,0 +1,1139 @@
+=== BREWST ALL .msg / .srv / .action COUNT ===
+258
+=== BREWST NAVIGATION / SLAM / TRAJECTORY / LOCALIZATION / SLIPPAGE / MAP / VISION MESSAGES ===
+>>> /opt/irobot/cleantrack/share/brewst/action/ApriltagDock.action
+# goal
+float32 gain_vel_proportional           0.03  # Error to linear velocity gain
+float32 gain_angle_proportional_ls      0.6   # Angular velocity gain proportional for least square servo
+float32 gain_angle_integral_ls          0.03  # Angular velocity gain integral of the error for LS servo
+float32 gain_angle_proportional_center  10    # Angular velocity gain proportional for dock center servo
+float32 gain_angle_integral_center      0.03  # Angular velocity gain integral of the error (for dock center servo)
+float32 max_integral_error              0.5   # Maximum value for the integral error (antiwindup)
+
+float32 max_angle 0.3  # Maximum possible angular command [rad/second]
+float32 max_vel_ms 1   # Maximum possible angular command [meters/second]
+
+uint32 timeout_ms 150000 # Maximum time the servo is allowed to run before declaring failure (2.5min)
+---
+# result
+uint16 AD_SUCCESS=0       # Successfully followed docked as requested.
+uint16 AD_OTHER_FAILURE=1 # Other unspecified failure mode.
+uint16 AD_BUMPED=2        # Bumped while servoing to dock
+uint16 AD_TIMEOUT=3       # Exceeded maximum runtime
+uint16 AD_NO_DOCK=4       # Could not see the dock from start possible
+uint16 AD_MISALIGNED=4    # The robot pose did not satisfy the starting conditions for servo
+
+uint16 stop_reason
+---
+# feedback
+uint16 AD_LEAST_SQUARE=0       # Servo is using AT + least square estimate
+uint16 AD_CENTRAL=1            # Servo is only using the central tag
+uint16 AD_BLIND=2              # Servo is running blind using dead-reckoning
+
+uint16 servo_mode
+float32 dock_dist_m     # The distance between the camera and the tag (a fair approximation of how much more we have to drive to complete docking)
+
+>>> /opt/irobot/cleantrack/share/brewst/action/BoxCoverage.action
+# goal
+uint32 max_runtime_msec 3600000     # 1 hour max duration
+string positioner_frame map         # TF frame to use for localization
+float32 ranks_width_m 0.2           # Distance between ranks
+float32 max_box_side_m 8            # Max length of bounding box sides
+bool is_docked true                 # TEMPORARY: simulator does not expose "is docked" checks
+bool clear_map true                 # Whether to clear the coverage map at the beginning of the strategy execution
+---
+# result
+---
+# feedback
+
+>>> /opt/irobot/cleantrack/share/brewst/action/BumpFollow.action
+# goal
+bool contact_side_right true       # Whether to follow with the right side engaged to the wall - default to follow on the
+                                   # right side, will follow on the left side if this is false.
+float32 search_dist_max 1.0        # Maximum distance to travel when initially searching for the boundary.
+float32 follow_distance 1.0        # Distance to follow along the boundary.
+
+---
+# result
+
+uint16 SUCCESS=0          # Successfully bump followed as requested.
+uint16 OTHER_FAILURE=1    # Other unspecified failure mode.
+uint16 SEARCH_FAILURE=2   # Could not find wall after traveling 'search_dist_max'.  This behavior is expected to be
+                          # started when near a wall.
+
+uint16 stop_reason
+
+---
+# feedback
+float32 followed_distance
+
+>>> /opt/irobot/cleantrack/share/brewst/action/ClearGlobalMap.action
+# Request
+bool clear_mowed_only true # If true, just clears the MOWED bit in cells; if false this will clear the whole map
+---
+# Result
+---
+# Feedback
+
+>>> /opt/irobot/cleantrack/share/brewst/action/ComputePlan.action
+#goal definition
+geometry_msgs/PoseStamped start
+geometry_msgs/PoseStamped target
+
+bool plan_through_unknown false
+
+float32 linear_tolerance_m 0.01
+float32 angular_tolerance_rad 0.01
+---
+#result definition
+nav_msgs/Path plan
+builtin_interfaces/Duration planning_time
+---
+#feedback definition
+
+>>> /opt/irobot/cleantrack/share/brewst/action/Dock.action
+# goal
+string positioner_frame map         # TF frame to use for localization
+geometry_msgs/PoseStamped dock_pose
+---
+# result
+DockReport dock_report     #result of the docking attempt
+---
+# feedback
+string stage
+
+>>> /opt/irobot/cleantrack/share/brewst/action/DockRepeatability.action
+# goal
+uint32 max_runtime_msec 600000     # 10 min max duration (per docking attempt)
+string positioner_frame map         # TF frame to use for localization
+uint16 num_iterations 10            # How times should the robot dock and undock
+---
+# result
+uint32[] attempt_result     #result of each attempt (0 for success and error code otherwise)
+---
+# feedback
+uint16 successful_so_far
+>>> /opt/irobot/cleantrack/share/brewst/action/DockSearch.action
+# goal
+float32 cur_heading
+---
+# result
+bool success
+---
+# feedback
+geometry_msgs/Pose2D current_pos
+>>> /opt/irobot/cleantrack/share/brewst/action/MouseCalibration.action
+# goal
+---
+# result
+bool success
+---
+# feedback
+>>> /opt/irobot/cleantrack/share/brewst/action/PathFollower.action
+# goal
+brewst/PathData path_data
+brewst/ObstacleData obstacle_data
+brewst/PathFollowerSettings settings
+brewst/BumpServoParams bump_servo_params
+geometry_msgs/Polygon perimeter_polygon
+---
+# result
+bool success
+---
+# feedback
+uint32 cur_wp
+geometry_msgs/Pose2D current_path_pos
+float32 interim_reloc_heading
+>>> /opt/irobot/cleantrack/share/brewst/action/SetWheelVelocities.action
+# goal
+---
+# result
+bool success
+---
+# feedback
+>>> /opt/irobot/cleantrack/share/brewst/action/Undock.action
+# goal
+float32 distance_before_turn_m 0.8
+float32 turn_in_place_angle_rad 3.1514
+float32 distance_after_turn_m 0.1
+
+string positioner_frame
+---
+# result
+bool success
+geometry_msgs/PoseStamped facing_dock_pose
+---
+# feedback
+string stage
+>>> /opt/irobot/cleantrack/share/brewst/action/VelocityControl.action
+# goal definition
+# velocity goal targets are set in the update message, this just puts the controller in velocity mode
+---
+# result definition
+---
+# feedback definition
+
+>>> /opt/irobot/cleantrack/share/brewst/action/VelocityOverride.action
+# goal definition
+# velocity to command
+geometry_msgs/Twist velocity
+# limits
+uint16 max_wheel_accel 1000
+uint16 max_wheel_vel 500
+# time to apply command
+builtin_interfaces/Duration runtime
+---
+# result definition
+---
+# feedback definition
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ApriltagDetection.msg
+# This message contains the estimate of a single detected Apriltag
+
+uint8 id
+geometry_msgs/Pose pose #pose of the center of the tag in camera reference frame
+
+uint16[] center_px #The center of the tag in pixel coordinates
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/BumpMask.msg
+# This message contains a mask denoting which bumpers are currently active.
+
+std_msgs/Header   header  # Header stamp should be generation time of mask.
+brewst/Timestamp  brewst_stamp
+
+uint32 mask             # Bump mask, possible values are described in `common-data-types/sensors/bump.h`
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/BumpServoParams.msg
+# This message contains info on the bump servo to mark point parameters
+
+bool consider_rideup_hazard
+bool consider_vw_tip_quit
+bool consider_dock_tip_quit
+bool consider_floor_detection_type
+uint16 floor_detection_type
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraError.msg
+builtin_interfaces/Time ros_timestamp         # driver's error reporting timestamp as ROS time
+brewst/Timestamp brewst_stamp                 # driver's error reporting timestamp as brewst time
+
+string camera_name                            # identifier for camera name
+string camera_stream                          # identifier for camera stream RBG/Depth
+
+int32 error_code                              # camera error code
+
+string error_details ""                       # Additional info for the error 
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraFrame.msg
+std_msgs/Header header
+
+brewst/CameraFrameInfo frame_info  # frame and capture information
+uint8[] data                       # actual matrix data, size is (step * rows)
+int32 DATA_MAX_SIZE = -1           # Max supported data size, negative indicates unbounded
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraFrame1MB.msg
+brewst/FixedSizeHeader header
+
+brewst/CameraFrameInfo frame_info  # frame and capture information
+uint8[1048576] data                # actual matrix data, size is (step * rows)
+int32 DATA_MAX_SIZE = 1048576      # Max supported data size, negative indicates unbounded 
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraFrame250KB.msg
+brewst/FixedSizeHeader header
+
+brewst/CameraFrameInfo frame_info  # frame and capture information
+uint8[256000] data                 # actual matrix data, size is (step * rows)
+int32 DATA_MAX_SIZE = 256000       # Max supported data size, negative indicates unbounded 
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraFrame4MB.msg
+brewst/FixedSizeHeader header
+
+brewst/CameraFrameInfo frame_info  # frame and capture information
+uint8[4194304] data                # actual matrix data, size is (step * rows)
+int32 DATA_MAX_SIZE = 4194304      # Max supported data size, negative indicates unbounded 
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraFrame8MB.msg
+brewst/FixedSizeHeader header
+
+brewst/CameraFrameInfo frame_info  # frame and capture information
+uint8[8388608] data                # actual matrix data, size is (step * rows)
+int32 DATA_MAX_SIZE = 8388608      # Max supported data size, negative indicates unbounded 
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraFrameInfo.msg
+uint32 height                    # image height, that is, number of rows
+uint32 width                     # image width, that is, number of columns
+uint32 step                      # Full row length in bytes
+
+brewst/CaptureInfo capture_info
+uint8 frame_type_id
+
+brewst/PixelFormat pixel_format
+
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraSettings.msg
+int32[<=1] width                        # camera frame width in pixels e.g 640
+int32[<=1] height                       # camera frame height in pixels e.g 480
+
+brewst/PixelFormat[<=1] pixel_format    # pixel format for camera frame
+
+float32[<=1] gain                       # Set manual gain control
+bool[<=1] auto_gain                     # Enable/Disable auto gain control
+int64[<=1] exposure                     # Set manual exposure time in milliseconds
+bool[<=1] flip                          # Mirror captured frames about horizontal axis.
+bool[<=1] flop                          # Mirror captured frames about vertical axis.
+
+int16[<=1] auto_exposure_mode           
+int16 AUTO_EXPOSURE_MODE_ON = 0        # Enabled, ROI is center weighted.
+int16 AUTO_EXPOSURE_MODE_OFF = 1       # Manual mode, auto exposure disabled
+int16 AUTO_EXPOSURE_MODE_HIGH_ROI = 2  # Enabled, ROI on higher part of image
+int16 AUTO_EXPOSURE_MODE_LOW_ROI = 3   # Enabled, ROI on lower part of the image
+
+int16[<=1] auto_exposure_max_exposure   
+int16 AUTO_EXPOSURE_MAX_EXPOSURE_DEFAULT = 0   # Used by ISP that do not support detailed AE control
+int16 AUTO_EXPOSURE_MAX_EXPOSURE_LONG = 1      # Max 3 full cycles (~60ms)
+int16 AUTO_EXPOSURE_MAX_EXPOSURE_MEDIUM = 2    # Max 2 full cycles (~33ms)
+int16 AUTO_EXPOSURE_MAX_EXPOSURE_SHORT = 3     # Max 1 full cycles (~15ms)
+
+bool[<=1] on_screen_display             # Enable/Disable text thats designed to allow the user to see settings of the camera.
+                                        # Shows the camera stats on screen
+
+bool[<=1] frame_multiplexing_enable     # Enable/Disable frame multiplexing. Works if underlying driver supports it
+int32[<=1] brightness                  # Set current brightness level
+>>> /opt/irobot/cleantrack/share/brewst/msg/CameraStatus.msg
+std_msgs/Header header
+
+bool is_resetting
+bool is_paused
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ClientAnchors.msg
+# This message is for visualization purposes. It represents the anchors of a client
+# and the ref_poses they are associated with
+
+# Timestamp for the anchors and their ref poses
+builtin_interfaces/Time timestamp
+
+# Name to identify the client that owwns the anchors
+string client_name
+
+# Poses of the client anchors
+geometry_msgs/Pose[] anchors
+
+# Ref Poses corresponding to the client poses
+geometry_msgs/Pose[] ref_poses
+>>> /opt/irobot/cleantrack/share/brewst/msg/CliffMask.msg
+# This message contains a mask denoting which cliff sensors are currently active.
+
+std_msgs/Header   header    # Header stamp should be generation time of mask.
+brewst/Timestamp  brewst_stamp
+
+uint32 mask               # Cliff mask, possible values are described in `common-data-types/sensors/cliff.h`
+uint8  backup_limit_alert # Backup limit alert, possible values described in `common-data-types/sensors/cliff.h`
+>>> /opt/irobot/cleantrack/share/brewst/msg/ClockSyncStats.msg
+# This message contains assorted statistics around clock synchronization between
+# mobility and the local time base
+
+std_msgs/Header header
+
+uint32 round_trip_time
+uint32 clock_offset                                 # offset between local time base and mobility system time base
+float32 clock_drift_rate                            # drift rate of local time base relative to mobility system time base
+uint32 time_a_measurement                           # latest measurement of equivalent time in local time base
+uint32 time_b_measurement                           # latest measurement of equivalent time in mobility time base
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/DeadReckoningPose.msg
+std_msgs/Header   header
+brewst/Timestamp  brewst_stamp
+
+geometry_msgs/Pose pose
+float64 unwrapped_yaw           # not bounded to (-pi, pi]
+float64 abs_dist_traveled_m     # running total of distance traveled
+>>> /opt/irobot/cleantrack/share/brewst/msg/DeanchoredPolygon.msg
+# Message to represent a deanchoredPolygon identified by an id
+
+string id
+geometry_msgs/PolygonStamped polygon
+>>> /opt/irobot/cleantrack/share/brewst/msg/DockComms.msg
+# This message contains info relating to the dock communications interface
+
+std_msgs/Header   header
+brewst/Timestamp  brewst_stamp
+
+bool coc_active     # set during CoC comms to indicate "chatter" analysis should be suspended
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/DockEstimation.msg
+# This message contains the output of the dock estimator, for further processing from the docking servo
+
+std_msgs/Header header
+ApriltagDetection[] apriltag_detections
+bool found_least_squares
+float32 ls_yaw_rad #in robot reference frame
+float32 ls_pitch_rad #in robot reference frame
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/DockReport.msg
+# This message contains the output of the dock behavior tree, for debugging purposes
+
+uint8 num_waypoints # How many waypoints we visited
+uint8 num_servo_tries # How many times we attempted servoing
+uint8[] servo_result
+>>> /opt/irobot/cleantrack/share/brewst/msg/DockedStatus.msg
+# This message contains the docked status
+uint8 OFF_DOCK              = 0
+uint8 ON_DOCK               = 1
+uint8 ON_DOCK_LOST_POWER    = 2     # on the dock but the dock has no power
+uint8 ON_DOCK_CHATTER       = 3     # on the dock but has poor contact with the charger
+uint8 ON_DOCK_NO_TOGGLE     = 4     # on the dock but the dock doesn't detect the robot
+
+std_msgs/Header   header
+brewst/Timestamp  brewst_stamp
+
+bool is_docked                      # for consumers that just care if robot is docked or not
+uint8 status                        # detailed docked status for use in generating notifications
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/Docking.msg
+# Docking message used by standard docks, auto-evacs & aurora
+std_msgs/Header header
+
+# Status constants
+int8 UNDOCKED=0
+int8 STD_DOCK=1
+int8 AUTOEVAC=2
+int8 AURORA_FRONT=3
+int8 AURORA_REAR=4
+int8 BOULDER=5
+
+# The value is one of the constants defined above
+int8 is_docked
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ElevationCell.msg
+# This message provides the information inside a cell
+# NOTE: internal parameters like the Mahalanobis threshold
+# last update ts or outlier variance are currently not included
+# these could be added on an as needed basis.
+
+int16 elevation_mm
+uint16 standard_dev_tenth_of_mm #Tenth of millimeter (1e-4m)
+int8 lidar_hit_counter
+
+uint8 MOWED = 0
+uint8 CLIFF = 1
+uint8 STALL = 2
+uint8 DOCK = 3
+uint8 BUMP = 4
+uint8 GRASS = 5
+uint8 EXPLORED = 6
+uint8 BOUNDARY_WIRE = 7
+uint8 NUM_PROPS = 8
+
+uint8 props_flags # this is a bitset that flags the above conditions
+>>> /opt/irobot/cleantrack/share/brewst/msg/ElevationGrid.msg
+# This represents a 2-D grid map, in which each cell represents the info about each
+# cell including elevation, bumps and floortype
+
+std_msgs/Header header 
+
+#MetaData for the map
+nav_msgs/MapMetaData info
+
+# The map data, in row-major order, starting with (0,0).
+ElevationCell[] data
+>>> /opt/irobot/cleantrack/share/brewst/msg/Hazard.msg
+# This message contains summary information about an active hazard
+
+uint16 NONE=0
+uint16 BUMP=1
+uint16 CLIFF=2
+uint16 STALL=3
+uint16 WHEEL_DROP=4
+uint16 OBJECT_TH_NEAR=5
+uint16 OBJECT_TH_FAR=6
+uint16 CARPET=7
+uint16 HARD_FLOOR=8
+
+std_msgs/Header   header                      # Header stamp should be detection time of this hazard
+brewst/Timestamp  brewst_stamp
+
+uint16     type                             # Type of hazard (see HazardType enum).
+float32[2] loc                              # <x,y> location of the hazard in robot coordinates
+float32    direction                        # angle of the hazard
+>>> /opt/irobot/cleantrack/share/brewst/msg/HazardReactorSeqNum.msg
+# This message contains the current hazard reactor sequence number.
+
+uint16 seq_num
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/HazardVector.msg
+# This message contains info on active hazards
+
+std_msgs/Header   header            # Header stamp should be generation time of the active hazard vector.
+brewst/Timestamp  brewst_stamp
+
+brewst/Hazard[] active_hazards    # Vector of active hazards
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImpactBump.msg
+# This message contains impact bump classifier information
+
+std_msgs/Header   header
+brewst/Timestamp  brewst_stamp
+
+uint32 high_count
+uint32 low_count
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImuAngularVel.msg
+# This message provides the angular velocity from the IMU
+
+std_msgs/Header header
+
+float32 roll
+float32 pitch
+float32 yaw
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImuInfo.msg
+# This message provides status info on the IMU
+
+std_msgs/Header header       # Header stamp should be generation time.
+
+float64 gyro_range           # nominal range of gyro samples in rad/s
+float64 accel_range          # nominal range of accelerometer samples in m/s^2
+float32 gyro_rate            # expected frequency of gyro data in Hz
+float32 accel_rate           # expected frequency of accel data in Hz
+string imu_type              # imu part number, ex "BMI088"
+int64 ref_time_offset_ns  0  # imu timestamp offset from a reference time source in nanoseconds
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImuIntegratedAccel.msg
+# This message contains the IMU integrated acceleration
+
+std_msgs/Header header
+
+# This is the position obtained by double integrating the accelerometer.
+# This position is integrated in a world-coordinate-frame by combining the
+# accelerometer measurements with the robot's heading as measured by the IMU engine.
+# This is reset upon gyro reset.
+float32 x
+float32 y
+
+# Position is only integrated while the robot is kidnapped, kidnapped_moving_time_ms
+# indicates the amount of time the robot has been integrating the accelerometer, it
+# is reset each time the robot is kidnapped.
+uint32 kidnapped_moving_time_ms
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImuLinearAccel.msg
+# This message provides linear accel data measured by the IMU
+# these readings have the gravity vector removed
+
+std_msgs/Header   header          # Header stamp should be generation time.
+brewst/Timestamp  brewst_stamp
+
+float32 x
+float32 y
+float32 z
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImuMotionIntent.msg
+# This message provides motion intents sent to the IMU
+
+std_msgs/Header   header          # Header stamp should be generation time.
+brewst/Timestamp  brewst_stamp
+
+uint8 motion_intent             # issued motion intent (see ImuEngineMotionIntent enum)
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImuNullMonitor.msg
+# This message provides information when was the last time the IMU got calibrated
+
+std_msgs/Header header
+
+brewst/Timestamp last_null_time_ms
+>>> /opt/irobot/cleantrack/share/brewst/msg/ImuStatus.msg
+# This message provides status info on the IMU
+
+std_msgs/Header   header          # Header stamp should be generation time.
+brewst/Timestamp  brewst_stamp
+
+uint8 motion_request            # requested motion (see ImuEngineMotionRequest enum)
+uint8 motion_intent             # last issued motion intent (see ImuEngineMotionIntent enum)
+float32 gyro_bias_rps_z         # current estimate of the gyro's ZRO on the z-axis
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/LandmarkIdRefPoseIdPair.msg
+# Key-value pair of <landmark ID, ref pose ID>
+uint32 landmark_id
+uint32 ref_pose_id
+>>> /opt/irobot/cleantrack/share/brewst/msg/LocalizationState.msg
+# High-level localization state from SLAM
+
+# SLAM is initializing.
+uint8 INIT = 0
+
+# Robot is localized.
+uint8 LOCALIZED = 1
+
+# Robot is lost.
+uint8 LOST = 2
+
+# Robot is kidnapped.
+uint8 KIDNAPPED = 3
+
+# Localization state
+uint8 state
+>>> /opt/irobot/cleantrack/share/brewst/msg/MagnavData.msg
+# This message contains the rx magnav
+
+std_msgs/Header   header
+
+int16 error             # Phase error, if negative robot is on the left side, positive otherwise. If center, this should report 0.
+uint16 amplitude_x      # Amplitude of the incoming signal [0 (min) to 4095 (max)]. Channel X
+uint16 amplitude_y      # Amplitude of the incoming signal [0 (min) to 4095 (max)]. Channel Y
+uint16 attenuation_x    # Attenuation level in the frontend. 0 no attenuation, 65535 Max attenuation.
+uint16 attenuation_y    # Attenuation level in the frontend. 0 no attenuation, 65535 Max attenuation.
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/MouseRaw.msg
+# This message contains a mouse raw measurement.
+
+std_msgs/Header   header  # Header stamp should be acquisition time of mouse measure.
+brewst/Timestamp  brewst_stamp
+
+int32 integrated_x  # Count for motions in the X dimension.
+int32 integrated_y  # Count for motions in the Y dimension.
+uint32 frame_id     # Mouse frame id, used to understand if mouse is tracking
+uint8 last_squal    # Surface quality level. It's proportional to the number of valid features visible by the sensor.
+bool fatal_error    # Indicates if the mouse is not working correctly
+>>> /opt/irobot/cleantrack/share/brewst/msg/ObstacleData.msg
+# This message contains info on obstacle data
+
+uint32 tip_obs_count
+uint32 last_obs_idx
+brewst/PathFollowObstacle[] prev_obstacles
+bool obstacle_detection_active
+uint32 obstacle_detection_active_start
+uint32 last_different_pose_ts
+geometry_msgs/Pose2D last_different_pose
+>>> /opt/irobot/cleantrack/share/brewst/msg/OtherMapsSnapshot.msg
+# A snapshot of the inactive maps in SLAM (e.g. places we have seen before but aren't operating in now)
+
+# The timestamp when this snapshot was produced
+builtin_interfaces/Time timestamp
+
+# RefPoses that are in other components or maps
+ComponentSnapshotData[] components
+>>> /opt/irobot/cleantrack/share/brewst/msg/PathData.msg
+# This message contains info on the path follower data
+
+geometry_msgs/Pose2D[] waypoints
+geometry_msgs/Pose2D target_pos
+uint32 cur_wp
+geometry_msgs/Pose2D current_path_pos
+bool valid_path_pos
+uint32 num_interim_reloc_attempts       # number of relocation attempts
+float32 interim_reloc_heading           # the heading while relocating
+bool perimeter_resume                   # determines whether to resume perimeter
+geometry_msgs/Pose2D goal_plane_norm    # normalized line pointing from the previous point to the goal
+uint32 goal_side_of_line                # which side of the normalized line the robot is on
+uint32 check_plane_waypoint
+>>> /opt/irobot/cleantrack/share/brewst/msg/PathFollowObstacle.msg
+# This message contains info on path follow obstacle
+
+bool valid
+geometry_msgs/Pose2D obs_pose
+geometry_msgs/Pose2D wf_end_pose
+brewst/Direction wf_dir
+bool wf_tried_left
+bool wf_tried_right
+brewst/WheelTicks start_odom
+float32 start_heading
+uint8 num_tries                 # In perimeter mode, how many times this obstacle was met and tried to wall follow
+>>> /opt/irobot/cleantrack/share/brewst/msg/PathFollowerSettings.msg
+# This message contains info on the path follower settings
+
+bool started_in_koz                 # started in keep out zone
+bool use_local                      # determines whether to use dead reckoning pose rather than global pose
+bool perimeter_mode
+uint32 koz_manager_state_desc
+brewst/Direction preferred_wf_dir
+uint32[] violated_kozs_ids
+>>> /opt/irobot/cleantrack/share/brewst/msg/RecorderPath.msg
+string recorder
+string path
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/RefPose.msg
+# A reference pose established by SLAM that is updated along with SLAM's model of the world.
+# Clients wishing to track the position of something in the
+# world can do so w.r.t. the nearest reference pose so that the position
+# estimate is continually updated with the best available information.
+
+# Unique id for this ref pose
+uint32 ref_pose_id
+
+# Transformation from this ref poses's frame to the robot's frame
+# If the ref pose and robot are not in the same component, this value is undefined.
+OptionalMotion maybe_base_link_t_ref_pose
+
+# Transformation from the origin node frame to the ref pose frame
+geometry_msgs/PoseWithCovariance map_t_ref_pose
+
+# Uncertainty of the transformation between ref pose frame and robot frame
+# If the ref pose and robot are not in the same component, this value is undefined.
+OptionalUncertainty maybe_uncertainty
+
+# Relative accuracy level of the RefPose
+uint32 accuracy_level
+
+# Effective component id, including the effects of any conditional merge in progress
+uint32 effective_comp_id
+
+# Real component id, ignoring the effects of any conditional merge in progress
+uint32 real_comp_id
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/RefPoseAnchor.msg
+# Message that represents slam::pubsub::RefPoseAnchor
+
+uint32 REF_POSE_ID_NONE = 0xFFFFFFFF
+
+uint32 ref_pose_id 0xFFFFFFFF
+
+geometry_msgs/PoseWithCovariance ref_pose_t_anchor
+>>> /opt/irobot/cleantrack/share/brewst/msg/RefPosePointCloudPair.msg
+# Key-value pair of <ref pose id, point cloud>
+uint32 ref_pose_id
+sensor_msgs/PointCloud2 point_cloud
+>>> /opt/irobot/cleantrack/share/brewst/msg/RefPosesSnapshot.msg
+# A snapshot of the SLAM reference poses and component data
+
+# The timestamp when this snapshot was produced
+builtin_interfaces/Time timestamp
+
+# The timestamp of the other maps timestamp compatible with this snapshot
+builtin_interfaces/Time last_other_maps_timestamp
+
+# The RefPoses in the current component or map
+ComponentSnapshotData current_comp_snapshot_data
+
+# Whether the localization is currently in a conditional merge
+bool is_in_conditional_merge
+
+# The conditionally merged component if any
+# check is_in_conditional_merge to see if valid
+uint32 conditionally_merged_comp_id
+
+# The conditionally merged pmap id if any
+# check is_in_conditional_merge to see if valid
+string conditionally_merged_pmap_id
+
+# The real current component pmap id
+string real_current_comp_pmap_id
+
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/RobotPoseSnapshot.msg
+# A snapshot of the robot pose estimated by SLAM
+# Each pose or motion is named by the convention {frame_a}_{time_a}_t_{frame_b}_{time_b}
+# where time_* is the abbreviation for the timestamp
+
+# The timestamp for the latest SLAM estimate, abbreviated as "estimated"
+builtin_interfaces/Time latest_estimation_timestamp
+
+# The timestamp for the deadreckoning tail motion we've observed since "estimated", abbreviated as "current"
+builtin_interfaces/Time latest_tail_motion_timestamp
+
+# The timestamp for the most recent RefPosesSnapshot, abbreviated as "last_ref_poses"
+builtin_interfaces/Time most_recent_ref_poses_snapshot_timestamp
+
+# The robot's global pose according to the SLAM algorithm at "estimated"
+geometry_msgs/Pose map_t_base_link_estimated
+
+# The robot's odometry pose according to deadreckoning at "estimated"
+geometry_msgs/Pose odom_t_base_link_estimated
+
+# The deadreckoning tail motion we've observed since "estimated"
+geometry_msgs/PoseWithCovariance base_link_estimated_t_base_link_current
+
+# The robot motion from "last_ref_poses" to "estimated"
+geometry_msgs/PoseWithCovariance base_link_last_ref_poses_t_base_link_estimated
+
+# The approximate uncertainty in the SLAM pose
+float32 slam_uncertainty
+
+# High level state of the localization
+LocalizationState localization_state
+>>> /opt/irobot/cleantrack/share/brewst/msg/SlamAnchor.msg
+# Anchor created by a SLAM system (SLAMCore or ros2-slam)
+
+# ID
+uint32 id
+
+# Timestamp at which this anchor is actually requested
+builtin_interfaces/Time request_timestamp
+
+# Gloabl pose
+geometry_msgs/Pose map_t_anchor
+
+# Covariance relative to map frame
+float32[36] map_t_anchor_cov
+
+# Covariance relative to base_link frame
+float32[36] base_link_t_anchor_cov
+>>> /opt/irobot/cleantrack/share/brewst/msg/SlamSnapshot.msg
+# A snapshot of the full current state of SLAM
+OtherMapsSnapshot other_maps
+RefPosesSnapshot ref_poses
+PointCloudsSnapshot point_clouds
+RobotPoseSnapshot robot_pose
+>>> /opt/irobot/cleantrack/share/brewst/msg/SlamSystemOutput.msg
+# Output from a SLAM system (SLAMCore or ros2-slam)
+
+# Timestamp at which the following data are output/updated
+builtin_interfaces/Time timestamp
+
+# Anchors
+SlamAnchor[] anchors
+
+# Robot pose with covariance
+geometry_msgs/PoseWithCovariance map_t_base_link
+
+# Odometry pose with covariance
+geometry_msgs/PoseWithCovariance odom_t_base_link
+
+# Localization state
+LocalizationState localization_state
+>>> /opt/irobot/cleantrack/share/brewst/msg/SlipStatus.msg
+# This message provides the robot slip status
+
+std_msgs/Header   header
+brewst/Timestamp  brewst_stamp
+
+bool is_slipping
+brewst/Direction wheel
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/StallMask.msg
+# This message contains a mask denoting which wheels are currently stalled.
+
+std_msgs/Header   header  # Header stamp should be generation time of mask.
+brewst/Timestamp  brewst_stamp
+
+uint32 mask             # Stall mask, possible values are described in `common-data-types/sensors/stall.h`
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/TrajectoryNode.msg
+# uint16 max value indicates no parent
+uint16 NO_PARENT = 65535
+# time steps for each depth
+geometry_msgs/Pose2D position
+# x/y/theta velocity (if array is size 2, x/theta, if size 3, x/y/theta)
+float32[] velocity
+# Cost of the node (higher cost is less desirable
+float32 cost
+# vector index of the parent of this node (MAX for no parent)
+uint16 parent_id 65535
+# relevant points trajectory will take while transitioning timesteps
+geometry_msgs/Pose2D[] transition_points
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/TrajectoryPoints.msg
+# Message to represent a trajectory of 2d points identified by an id
+
+std_msgs/Header header
+
+geometry_msgs/Point32[] points
+
+# Start of segments indices; Points of segment i start at points[indices[i]] and
+# end at points[indices[i+1]-1] or end of points if last segment
+uint32[] segments_start_indices
+>>> /opt/irobot/cleantrack/share/brewst/msg/TrajectoryTree.msg
+# time and positioner
+std_msgs/Header header
+# time steps for each depth
+float32[] time_steps
+# the index associated with the best node from this cycle
+uint16 best_index
+# all the nodes in the current trajectory tree
+brewst/TrajectoryNode[] nodes
+# the nodes in previous best path
+brewst/TrajectoryNode[] last_best_path
+# optional limits for x,y,theta axis, if not overriding, set use_limits to 0
+brewst/DriveLimitsConfig behavior_limits
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/VelocityControlUpdate.msg
+# time and positioner for cartesian context
+std_msgs/Header header
+# velocity command in cartesian space
+geometry_msgs/Twist cartesian_velocity
+# limits
+brewst/DriveLimitsConfig limits
+# whether or not to use odoa while navigating path
+bool odoa_on true
+# optional cartesian goal to give context to what the velocity is trying to achieve when evaluating alternative trajectories
+geometry_msgs/Pose2D goal_context
+bool use_xy_context false
+bool use_theta_context false
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/WheelCommand.msg
+# This message contains status on the wheels
+
+std_msgs/Header   header
+brewst/Timestamp  brewst_stamp
+
+int16 vel_mmps_left
+int16 vel_mmps_right
+int16 accel_mmpss_left
+int16 accel_mmpss_right
+uint16 hzd_react_seq_num      # latest hazard reactor sequence number received
+uint16 hzd_react_ignore_mask  # see hazard_reactor_ignore_mask_e
+uint16 enabled_reflex_mask    # deprecated - for reflexes that run on mob
+uint8 enabled_behavior        # deprecated - for mcbs that run on mob
+float32 divider               # deprecated - for velocity-constraints applied on mob
+>>> /opt/irobot/cleantrack/share/brewst/msg/WheelCurrentLimits.msg
+# Service for setting the motor current limits
+
+std_msgs/Header header
+brewst/Timestamp brewst_stamp
+
+uint16 left
+uint16 right
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/WheelDrops.msg
+# This message contains data denoting which wheels are currently dropped.
+
+std_msgs/Header   header          # Header stamp should be generation time of mask.
+brewst/Timestamp  brewst_stamp
+
+bool left_wheel_dropped         # True if the left wheel is currently dropped.
+bool right_wheel_dropped        # True if the right wheel is currently dropped.
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/WheelStatus.msg
+# This message contains status on the wheels
+
+std_msgs/Header   header
+brewst/Timestamp  brewst_stamp
+
+int16 current_ma_left
+int16 current_ma_right
+int16 pwm_left
+int16 pwm_right
+bool ready_to_drive
+bool motors_enabled
+>>> /opt/irobot/cleantrack/share/brewst/msg/WheelTicks.msg
+# This message contains wheel ticks raw measurements.
+# It can be used both for publishing integrated as well as absolute encoder readings.
+
+std_msgs/Header   header      # Header stamp should be acquisition time of measure.
+brewst/Timestamp  brewst_stamp
+
+int32 ticks_left            # Count of encoder ticks for left wheel.
+int32 ticks_right           # Count of encoder ticks for right wheel.
+uint8 frame_id              # Reference frame ID used to distinguish different frames the measurement is associated with.
+
+>>> /opt/irobot/cleantrack/share/brewst/msg/WheelVels.msg
+# This message contains wheel velocity measurements.
+
+std_msgs/Header   header         # Header stamp should be acquisition time of measure.
+brewst/Timestamp  brewst_stamp
+
+int16 velocity_left            # Velocity measure for left wheel.
+int16 velocity_right           # Velocity measure for right wheel.
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/AddSlamAnchor.srv
+# This service requests for an anchor from SLAMCore's system or ros2-slam given an ID and a global pose.
+
+# ID of the anchor
+uint32 anchor_id
+
+---
+bool success
+# Information about the failure
+string message
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/ControlTrajectoryMapping.srv
+# Service to control trajectory mapping
+
+# Commands
+# start a new mapper. Will be ignored if the mapper is there and status will be kept as is
+uint8 START_MAPPING = 1
+
+# stop adding points
+uint8 STOP_MAPPING = 2
+
+# resume adding points. A new segment of the same trajectory will be started
+# if mapper is not there a new one will be created
+uint8 RESUME_MAPPING = 3
+
+# stop publishing updates of the trajectory
+uint8 STOP_PUBLISHING = 4
+
+# resume publishing updates of the trajectory
+uint8 RESUME_PUBLISHING = 5
+
+# remove trajectory (stop corresponding mapper if active)
+uint8 REMOVE = 6
+
+# id of the mapper to control
+string id
+
+# command to apply
+uint8 command
+
+# Max number of points to be mapped. If 0, mapping will continue until explicitly stopped
+# only used in the case of START or RESUME commands
+uint32 max_num_points
+
+# Relative transformation expressed with respect to the robot base frame used to map the trajectory
+# of points rigidly attached to the robot body.
+# It's only used in the case of START or RESUME commands.
+geometry_msgs/Transform relative_transform
+
+
+# Currently, the only supported values for "filter" are the ones below.
+# Ideally we could make this some kind of expression to be parsed e.g.
+# "/boundary_wire.readings[0] <= 0") but that seems "premature generalization"
+
+# Log only when the left boundary wire sensor is triggering
+string FILTER_ONLY_BOUNDARY_LEFT = "boundary_wire_left"
+# Log only when the right boundary wire sensor is triggering
+string FILTER_ONLY_BOUNDARY_RIGHT = "boundary_wire_right"
+
+# If not empty, specify some filtering criteria for which points to log.
+# This is only used when command is START_MAPPING or RESUME_MAPPING, and ignored otherwise
+string filter ""
+
+---
+bool success
+
+# Message for failure reason in case of failure
+string message
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/CreateAnchoredPolygon.srv
+# Service to create an anchored polygon
+
+# id associated with the anchored polygon
+string id
+
+# The reference pose anchor the polygon is built around. 
+RefPoseAnchor ref_pose_anchor
+
+# polygon specified in the ref_pose_anchor coordinate frame. If REF_POSE_ID_NONE the polygon will be built in base_link coordinate frame
+geometry_msgs/Polygon polygon
+
+---
+bool success
+
+# Message for failure reason in case of failure
+string message
+>>> /opt/irobot/cleantrack/share/brewst/srv/GetAnchoredPolygons.srv
+# Service to get an anchored polygon
+
+# id associated with the anchored polygon
+string[] ids
+---
+# polygon specified in map coordinate frame
+DeanchoredPolygon[] polygons
+
+bool success
+
+# Message for failure reason in case of failure
+string message
+>>> /opt/irobot/cleantrack/share/brewst/srv/GetCameraSettings.srv
+# Service type to get the current camera settings as response given the camera driver and camera_stream
+
+string camera_name
+string camera_stream
+---
+brewst/CameraSettings settings
+bool success
+>>> /opt/irobot/cleantrack/share/brewst/srv/GetDockAnchor.srv
+# Service for getting the dock anchor
+
+---
+bool success
+string message
+RefPoseAnchor anchor
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/GetOptimizedTrajectory.srv
+# Service to request the optimized trajectory from SLAM. If publish_trajectory is true the trajectory will also be published on a topic
+
+bool publish_trajectory
+
+---
+bool success
+string message
+nav_msgs/Path trajectory
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/GetRecordersPath.srv
+# Service for requesting the paths of the recorders
+
+---
+bool success
+string message
+
+# This will be a list of recorder names and the associated path that recorder is logging to.
+
+brewst/RecorderPath[] recorder_paths
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/GetStartDockAnchor.srv
+# Service for getting the startdock anchor
+
+---
+bool success
+string response
+RefPoseAnchor anchor
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/HazardControl.srv
+# Service for composite hazard detection requests
+
+uint8 RESET_CLUTTER         = 0
+uint8 ACTIVATE_IR_BIAS      = 1
+uint8 DEACTIVATE_IR_BIAS    = 2
+
+uint8 request
+---
+bool success
+>>> /opt/irobot/cleantrack/share/brewst/srv/RemoveSlamAnchor.srv
+# This service removes an anchor from SLAMCore's system or ros2-slam given its ID.
+
+# ID of the anchor
+uint32 anchor_id
+---
+bool success
+# Information about the failure
+string message
+>>> /opt/irobot/cleantrack/share/brewst/srv/RenderGlobalElevationMap.srv
+# Service type for requesting a rendering of the global elevation map
+
+uint8 USE_LATEST_LOCAL_MAP = 0 # Uses the latest local map to create the render
+uint8 USE_CACHED_VERSION = 1   # Returns the latest cashed map
+uint8 mode 1
+builtin_interfaces/Duration max_cache_age # How old can the cached version be? If not available will trigger a new render (valid for USE_CACHED_VERSION only)
+
+geometry_msgs/Polygon[<=1] roi  # Optional: Region of interest, in map frame (same as returned grid).
+                                # The returned grid might be larger than the given ROI, but it
+                                # should include all data in the given ROI.
+                                # Note: if the ROI is larger than the whole map, the resulting
+                                # grid's extents might still be smaller than the ROI, but it will
+                                # include all of the grid's portion that's in the ROI.
+---
+bool success
+ElevationGrid grid
+>>> /opt/irobot/cleantrack/share/brewst/srv/SetCameraSettings.srv
+# Service type for updating camera settings, response contains a boolean success value
+
+string camera_name
+string camera_stream
+brewst/CameraSettings settings
+---
+bool success
+>>> /opt/irobot/cleantrack/share/brewst/srv/SetDockEstimatorMode.srv
+# Service type for setting a docking mode, response contains a boolean success value and a string response
+
+uint16 DE_OFF=0                   # Dock Estimator is not running (NOTE: /dock_estimator topic will not be published)
+uint16 DE_LOW_POWER=1             # Dock Estimator uses low power (1 thread and low resolution images)
+uint16 DE_HIGH_POWER=2            # Dock Estimator uses high power (4 threads and high resolution images)
+uint16 DE_STAND_STILL_POWER=3     # Dock Estimator uses such high settings the delay makes this unusable if the robot is moving
+                                  # but allows to detect docks from very far away (4 threads and high resolution images)
+int16 mode
+---
+bool success
+string response
+
+>>> /opt/irobot/cleantrack/share/brewst/srv/SetSlipThresholds.srv
+# Service for setting the slip threholds in the Kinematics Engine
+
+uint8 high
+uint8 low
+---
+bool success
+>>> /opt/irobot/cleantrack/share/brewst/srv/SetStallSensitivity.srv
+# Service for setting the wheel stall sensitivity
+
+# These values should match the values int the StallSensitivity enum
+uint8 HIGH      = 0
+uint8 NORMAL    = 1
+uint8 LOW       = 2
+uint8 LOWEST    = 3
+
+uint8 stall_sensitivity
+---
+bool success
